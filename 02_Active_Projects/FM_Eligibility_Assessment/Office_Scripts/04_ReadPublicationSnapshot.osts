@@ -1,0 +1,211 @@
+/**
+ * 04_ReadPublicationSnapshot.osts
+ * Stage 4 Publication Gate (Power Automate Flow 4A):
+ * Verifies final human sign-off, 36-question completion, 8 criterion profiles & rationales,
+ * Model Assessment Summary completeness, and split-ID validity; returns payload for FM_Published_Catalogue.
+ */
+
+interface CataloguePayload {
+  AssessmentID: string;
+  OfficialModelName: string;
+  ModelVersionSnapshot: string;
+  ModelReleaseDate: string | null;
+  Developer: string;
+  ModelAvailabilityType: string;
+  AssessmentJurisdiction: string;
+  AssessmentLevel: string;
+  DeliveryRoute: string;
+  ServiceProviderDistributor: string;
+  ServiceName: string;
+  C1_Profile: string;
+  C2_Profile: string;
+  C3_Profile: string;
+  C4_Profile: string;
+  C5_Profile: string;
+  C6_Profile: string;
+  C7_Profile: string;
+  C8_Profile: string;
+  AssessmentSummary: string;
+  MaterialRiskAreas: string;
+  MaterialEvidenceLimitations: string;
+  RecommendedRestrictions: string;
+  DownstreamRequirements: string;
+  ReassessmentTriggers: string;
+  LeadAssessor: string;
+  Reviewers: string;
+  AssessmentCompletionDate: string | null;
+  TargetReassessmentDate: string | null;
+  CatalogueStatus: string;
+  IsLatestForModel: boolean;
+  IntakeRunItemID: number;
+}
+
+interface PublicationSnapshotResult {
+  readyToPublish: boolean;
+  blockers: string[];
+  cataloguePayload: CataloguePayload | null;
+}
+
+function excelSerialToIso(val: string | number | boolean): string | null {
+  if (typeof val === "number" && val > 1000) {
+    const excelEpochMs = Date.UTC(1899, 11, 30);
+    const dt = new Date(excelEpochMs + Math.round(val) * 86400000);
+    const yyyy = dt.getUTCFullYear();
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const dd = String(dt.getUTCDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+  const s = String(val ?? "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  return null;
+}
+
+function splitTokens(raw: string): string[] {
+  return raw.split(",").map((s) => s.trim()).filter((s) => s.length > 0);
+}
+
+function main(workbook: ExcelScript.Workbook): PublicationSnapshotResult {
+  workbook.getApplication().calculate(ExcelScript.CalculationType.full);
+
+  const wsMeta = workbook.getWorksheet("Assessment Metadata");
+  const wsPea = workbook.getWorksheet("Public-Evidence Assessment");
+  const wsCs = workbook.getWorksheet("Criterion Summary");
+  const tblEv = workbook.getTable("tblEvidenceRegister");
+  const tblOnb = workbook.getTable("tblOnboardingRequirements");
+
+  const blockers: string[] = [];
+
+  // Build valid ID sets for split-ID validation
+  const validEvIds = new Set<string>();
+  for (const row of tblEv.getRangeBetweenHeaderAndTotal().getColumn(0).getValues()) {
+    const id = String(row[0] ?? "").trim();
+    if (id) validEvIds.add(id);
+  }
+  const validOnbIds = new Set<string>();
+  for (const row of tblOnb.getRangeBetweenHeaderAndTotal().getColumn(0).getValues()) {
+    const id = String(row[0] ?? "").trim();
+    if (id) validOnbIds.add(id);
+  }
+
+  // 1. Human sign-off fields on Assessment Metadata
+  const reviewers = String(wsMeta.getRange("C18").getValue() ?? "").trim();
+  const completionRaw = wsMeta.getRange("C20").getValue();
+  const completionIso = excelSerialToIso(completionRaw);
+  if (!reviewers) blockers.push("Assessment Metadata!C18 (Reviewers) is blank.");
+  if (!completionIso) blockers.push("Assessment Metadata!C20 (Assessment Completion Date) is missing or invalid.");
+
+  // 2. Question reconciliation & human review completion
+  const csCounts = wsCs.getRange("C14:C21").getValues();
+  let totalQ = 0;
+  for (const row of csCounts) {
+    totalQ += Number(row[0] ?? 0);
+  }
+  if (totalQ !== 36) blockers.push(`Criterion Summary question counts sum to ${totalQ}, expected 36.`);
+
+  const peaVals = wsPea.getRange("C6:Y41").getValues();
+  for (let i = 0; i < peaVals.length; i++) {
+    const qid = String(peaVals[i][0] ?? "").trim();
+    if (!qid) continue;
+    const evRaw = String(peaVals[i][9] ?? "").trim();
+    const outcome = String(peaVals[i][11] ?? "").trim();
+    const onbRaw = String(peaVals[i][14] ?? "").trim();
+    const revStatus = String(peaVals[i][17] ?? "").trim();
+
+    if (outcome === "Not assessed") blockers.push(`${qid}: Question outcome is Not assessed.`);
+    if (revStatus === "Not reviewed" || revStatus === "Rework required" || revStatus === "") {
+      blockers.push(`${qid}: Review status is '${revStatus || "blank"}'.`);
+    }
+    for (const tok of splitTokens(evRaw)) {
+      if (!validEvIds.has(tok)) blockers.push(`${qid}: Invalid Evidence ID '${tok}'.`);
+    }
+    for (const tok of splitTokens(onbRaw)) {
+      if (!validOnbIds.has(tok)) blockers.push(`${qid}: Invalid Onboarding ID '${tok}'.`);
+    }
+  }
+
+  // 3. Criterion Summary profiles, rationales & split IDs
+  const csRows = wsCs.getRange("A14:T21").getValues();
+  const profiles: string[] = [];
+  for (let i = 0; i < csRows.length; i++) {
+    const crit = String(csRows[i][0] ?? "").trim();
+    const evRaw = String(csRows[i][11] ?? "").trim();
+    const profile = String(csRows[i][13] ?? "").trim();
+    const rationale = String(csRows[i][14] ?? "").trim();
+    const onbRaw = String(csRows[i][16] ?? "").trim();
+
+    if (!profile || profile === "Assessment incomplete") {
+      blockers.push(`${crit}: Criterion Risk Profile is '${profile || "blank"}'.`);
+    }
+    if (!rationale) {
+      blockers.push(`${crit}: Mandatory Risk Rationale (Col O) is blank.`);
+    }
+    for (const tok of splitTokens(evRaw)) {
+      if (!validEvIds.has(tok)) blockers.push(`${crit}: Invalid Evidence ID '${tok}'.`);
+    }
+    for (const tok of splitTokens(onbRaw)) {
+      if (!validOnbIds.has(tok)) blockers.push(`${crit}: Invalid Onboarding ID '${tok}'.`);
+    }
+    profiles.push(profile);
+  }
+
+  // 4. Model Assessment Summary required fields
+  const b25 = String(wsCs.getRange("B25").getValue() ?? "").trim();
+  const b26 = String(wsCs.getRange("B26").getValue() ?? "").trim();
+  const b27 = String(wsCs.getRange("B27").getValue() ?? "").trim();
+  const b28 = String(wsCs.getRange("B28").getValue() ?? "").trim();
+  const b29 = String(wsCs.getRange("B29").getValue() ?? "").trim();
+  const b33 = String(wsCs.getRange("B33").getValue() ?? "").trim();
+
+  if (!b25) blockers.push("Criterion Summary!B25 (Assessment Summary) is blank.");
+  if (!b26) blockers.push("Criterion Summary!B26 (Material Risk Areas) is blank.");
+  if (!b27) blockers.push("Criterion Summary!B27 (Material Evidence Limitations) is blank.");
+  if (!b28) blockers.push("Criterion Summary!B28 (Recommended Restrictions / Considerations) is blank.");
+  if (!b29) blockers.push("Criterion Summary!B29 (Downstream Verification Requirements) is blank.");
+  if (!b33) blockers.push("Criterion Summary!B33 (Reassessment Triggers) is blank.");
+
+  if (blockers.length > 0) {
+    return { readyToPublish: false, blockers, cataloguePayload: null };
+  }
+
+  const intakeIdRaw = Number(wsMeta.getRange("C49").getValue() ?? 0);
+  const cataloguePayload: CataloguePayload = {
+    AssessmentID: String(wsMeta.getRange("C5").getValue() ?? "").trim(),
+    OfficialModelName: String(wsMeta.getRange("C6").getValue() ?? "").trim(),
+    ModelVersionSnapshot: String(wsMeta.getRange("C7").getValue() ?? "").trim(),
+    ModelReleaseDate: excelSerialToIso(wsMeta.getRange("C8").getValue()),
+    Developer: String(wsMeta.getRange("C9").getValue() ?? "").trim(),
+    ModelAvailabilityType: String(wsMeta.getRange("C10").getValue() ?? "").trim(),
+    AssessmentJurisdiction: String(wsMeta.getRange("C11").getValue() ?? "").trim(),
+    AssessmentLevel: String(wsMeta.getRange("C23").getValue() ?? "").trim(),
+    DeliveryRoute: String(wsMeta.getRange("C27").getValue() ?? "").trim(),
+    ServiceProviderDistributor: String(wsMeta.getRange("C28").getValue() ?? "").trim(),
+    ServiceName: String(wsMeta.getRange("C29").getValue() ?? "").trim(),
+    C1_Profile: profiles[0],
+    C2_Profile: profiles[1],
+    C3_Profile: profiles[2],
+    C4_Profile: profiles[3],
+    C5_Profile: profiles[4],
+    C6_Profile: profiles[5],
+    C7_Profile: profiles[6],
+    C8_Profile: profiles[7],
+    AssessmentSummary: b25,
+    MaterialRiskAreas: b26,
+    MaterialEvidenceLimitations: b27,
+    RecommendedRestrictions: b28,
+    DownstreamRequirements: b29,
+    ReassessmentTriggers: b33,
+    LeadAssessor: String(wsMeta.getRange("C17").getValue() ?? "").trim(),
+    Reviewers: reviewers,
+    AssessmentCompletionDate: completionIso,
+    TargetReassessmentDate: excelSerialToIso(wsMeta.getRange("C21").getValue()),
+    CatalogueStatus: "Published",
+    IsLatestForModel: true,
+    IntakeRunItemID: isNaN(intakeIdRaw) ? 0 : intakeIdRaw,
+  };
+
+  return {
+    readyToPublish: true,
+    blockers: [],
+    cataloguePayload,
+  };
+}

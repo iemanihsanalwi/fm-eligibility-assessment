@@ -1,0 +1,1538 @@
+{
+  "source_workbook": "FM_Public_Evidence_Risk_Assessment.xlsx",
+  "backup_workbook": "_backup/FM_Public_Evidence_Risk_Assessment_BACKUP.xlsx",
+  "sheets": [
+    "Read Me",
+    "Assessment Workflow Map",
+    "Risk Profile Guidance",
+    "Assessment Metadata",
+    "Public-Evidence Assessment",
+    "Criterion Summary",
+    "Evidence Register",
+    "Known Adverse Events",
+    "Onboarding Evidence Requirement",
+    "Reusable Research Prompt",
+    "Copilot in Excel Prompt",
+    "Template Creation Prompt",
+    "Lists and Definitions",
+    ".Rules"
+  ],
+  "tables": [
+    {
+      "name": "tblPublicEvidenceAssessment",
+      "sheet": "Public-Evidence Assessment",
+      "ref": "A5:Y41",
+      "header_row": 5,
+      "first_data_row": 6,
+      "last_data_row": 41,
+      "columns": {
+        "A": {
+          "header": "Assessment ID",
+          "is_formula_in_row1": true
+        },
+        "B": {
+          "header": "Criterion",
+          "is_formula_in_row1": false
+        },
+        "C": {
+          "header": "Question ID",
+          "is_formula_in_row1": false
+        },
+        "D": {
+          "header": "Public-evidence question",
+          "is_formula_in_row1": false
+        },
+        "E": {
+          "header": "Why risk-relevant",
+          "is_formula_in_row1": false
+        },
+        "F": {
+          "header": "Expected public sources",
+          "is_formula_in_row1": false
+        },
+        "G": {
+          "header": "Evidence availability",
+          "is_formula_in_row1": false
+        },
+        "H": {
+          "header": "Evidence finding",
+          "is_formula_in_row1": false
+        },
+        "I": {
+          "header": "Evidence Limitation",
+          "is_formula_in_row1": false
+        },
+        "J": {
+          "header": "Adverse evidence identified?",
+          "is_formula_in_row1": false
+        },
+        "K": {
+          "header": "Risk Implication",
+          "is_formula_in_row1": false
+        },
+        "L": {
+          "header": "Evidence IDs",
+          "is_formula_in_row1": false
+        },
+        "M": {
+          "header": "Evidence confidence",
+          "is_formula_in_row1": false
+        },
+        "N": {
+          "header": "Question outcome",
+          "is_formula_in_row1": false
+        },
+        "O": {
+          "header": "Recommended Restriction / Consideration",
+          "is_formula_in_row1": false
+        },
+        "P": {
+          "header": "Downstream verification required?",
+          "is_formula_in_row1": false
+        },
+        "Q": {
+          "header": "Onboarding requirement ID",
+          "is_formula_in_row1": false
+        },
+        "R": {
+          "header": "Assessor",
+          "is_formula_in_row1": false
+        },
+        "S": {
+          "header": "Assessment date",
+          "is_formula_in_row1": false
+        },
+        "T": {
+          "header": "Review status",
+          "is_formula_in_row1": false
+        },
+        "U": {
+          "header": "Reviewer comments",
+          "is_formula_in_row1": false
+        },
+        "V": {
+          "header": "Finding Significance",
+          "is_formula_in_row1": false
+        },
+        "W": {
+          "header": "Evidence ID check",
+          "is_formula_in_row1": true
+        },
+        "X": {
+          "header": "Onboarding ID check",
+          "is_formula_in_row1": true
+        },
+        "Y": {
+          "header": "Control warning",
+          "is_formula_in_row1": true
+        }
+      }
+    },
+    {
+      "name": "tblCriterionSummary",
+      "sheet": "Criterion Summary",
+      "ref": "A13:U21",
+      "header_row": 13,
+      "first_data_row": 14,
+      "last_data_row": 21,
+      "columns": {
+        "A": {
+          "header": "Criterion",
+          "is_formula_in_row1": false
+        },
+        "B": {
+          "header": "Risk objective",
+          "is_formula_in_row1": false
+        },
+        "C": {
+          "header": "Total public-evidence questions",
+          "is_formula_in_row1": true
+        },
+        "D": {
+          "header": "Supported",
+          "is_formula_in_row1": true
+        },
+        "E": {
+          "header": "Supported with limitation",
+          "is_formula_in_row1": true
+        },
+        "F": {
+          "header": "Adverse evidence identified",
+          "is_formula_in_row1": true
+        },
+        "G": {
+          "header": "Insufficient public basis",
+          "is_formula_in_row1": true
+        },
+        "H": {
+          "header": "Deferred to onboarding",
+          "is_formula_in_row1": true
+        },
+        "I": {
+          "header": "Not assessed",
+          "is_formula_in_row1": true
+        },
+        "J": {
+          "header": "Consolidated Public-Evidence Finding",
+          "is_formula_in_row1": false
+        },
+        "K": {
+          "header": "Risk Implication",
+          "is_formula_in_row1": false
+        },
+        "L": {
+          "header": "Evidence IDs relied upon",
+          "is_formula_in_row1": false
+        },
+        "M": {
+          "header": "Evidence confidence",
+          "is_formula_in_row1": false
+        },
+        "N": {
+          "header": "Criterion Risk Profile",
+          "is_formula_in_row1": false
+        },
+        "O": {
+          "header": "Risk Rationale",
+          "is_formula_in_row1": false
+        },
+        "P": {
+          "header": "Recommended Restrictions / Considerations",
+          "is_formula_in_row1": false
+        },
+        "Q": {
+          "header": "Downstream Requirements",
+          "is_formula_in_row1": false
+        },
+        "R": {
+          "header": "Assessment Owner",
+          "is_formula_in_row1": false
+        },
+        "S": {
+          "header": "Reassessment Trigger",
+          "is_formula_in_row1": false
+        },
+        "T": {
+          "header": "Last Reviewed",
+          "is_formula_in_row1": false
+        },
+        "U": {
+          "header": "Control Warning",
+          "is_formula_in_row1": true
+        }
+      }
+    },
+    {
+      "name": "tblEvidenceRegister",
+      "sheet": "Evidence Register",
+      "ref": "A5:X6",
+      "header_row": 5,
+      "first_data_row": 6,
+      "last_data_row": 6,
+      "columns": {
+        "A": {
+          "header": "Evidence ID",
+          "is_formula_in_row1": false
+        },
+        "B": {
+          "header": "Criterion or criteria",
+          "is_formula_in_row1": false
+        },
+        "C": {
+          "header": "Question ID or IDs",
+          "is_formula_in_row1": false
+        },
+        "D": {
+          "header": "Source title",
+          "is_formula_in_row1": false
+        },
+        "E": {
+          "header": "Publisher or issuing body",
+          "is_formula_in_row1": false
+        },
+        "F": {
+          "header": "Source type",
+          "is_formula_in_row1": false
+        },
+        "G": {
+          "header": "URL",
+          "is_formula_in_row1": false
+        },
+        "H": {
+          "header": "Publication or effective date",
+          "is_formula_in_row1": false
+        },
+        "I": {
+          "header": "Accessed or sighted date",
+          "is_formula_in_row1": false
+        },
+        "J": {
+          "header": "Sighted by",
+          "is_formula_in_row1": false
+        },
+        "K": {
+          "header": "Publicly accessible?",
+          "is_formula_in_row1": false
+        },
+        "L": {
+          "header": "Authority level",
+          "is_formula_in_row1": false
+        },
+        "M": {
+          "header": "Applicable model or version",
+          "is_formula_in_row1": false
+        },
+        "N": {
+          "header": "Applicable service route / tier (if assessed)",
+          "is_formula_in_row1": false
+        },
+        "O": {
+          "header": "Applicable jurisdiction",
+          "is_formula_in_row1": false
+        },
+        "P": {
+          "header": "Relevant section or page",
+          "is_formula_in_row1": false
+        },
+        "Q": {
+          "header": "Extract or evidence summary",
+          "is_formula_in_row1": false
+        },
+        "R": {
+          "header": "Evidence relationship",
+          "is_formula_in_row1": false
+        },
+        "S": {
+          "header": "Reliability notes",
+          "is_formula_in_row1": false
+        },
+        "T": {
+          "header": "Evidence confidence",
+          "is_formula_in_row1": false
+        },
+        "U": {
+          "header": "Archived copy or file reference",
+          "is_formula_in_row1": false
+        },
+        "V": {
+          "header": "Current?",
+          "is_formula_in_row1": false
+        },
+        "W": {
+          "header": "Superseded by",
+          "is_formula_in_row1": false
+        },
+        "X": {
+          "header": "Evidence status",
+          "is_formula_in_row1": false
+        }
+      }
+    },
+    {
+      "name": "tblKnownAdverseEvents",
+      "sheet": "Known Adverse Events",
+      "ref": "A5:T6",
+      "header_row": 5,
+      "first_data_row": 6,
+      "last_data_row": 6,
+      "columns": {
+        "A": {
+          "header": "Event ID",
+          "is_formula_in_row1": false
+        },
+        "B": {
+          "header": "Provider",
+          "is_formula_in_row1": false
+        },
+        "C": {
+          "header": "Model or service affected",
+          "is_formula_in_row1": false
+        },
+        "D": {
+          "header": "Event type",
+          "is_formula_in_row1": false
+        },
+        "E": {
+          "header": "Event title",
+          "is_formula_in_row1": false
+        },
+        "F": {
+          "header": "Event date",
+          "is_formula_in_row1": false
+        },
+        "G": {
+          "header": "Discovery or publication date",
+          "is_formula_in_row1": false
+        },
+        "H": {
+          "header": "Description",
+          "is_formula_in_row1": false
+        },
+        "I": {
+          "header": "Public source IDs",
+          "is_formula_in_row1": false
+        },
+        "J": {
+          "header": "Affected scope",
+          "is_formula_in_row1": false
+        },
+        "K": {
+          "header": "Confirmed or alleged?",
+          "is_formula_in_row1": false
+        },
+        "L": {
+          "header": "Provider response",
+          "is_formula_in_row1": false
+        },
+        "M": {
+          "header": "Remediation publicly reported?",
+          "is_formula_in_row1": false
+        },
+        "N": {
+          "header": "Current status",
+          "is_formula_in_row1": false
+        },
+        "O": {
+          "header": "Recurrence or systemic relevance",
+          "is_formula_in_row1": false
+        },
+        "P": {
+          "header": "Risk Impact",
+          "is_formula_in_row1": false
+        },
+        "Q": {
+          "header": "Recommended Restriction / Consideration",
+          "is_formula_in_row1": false
+        },
+        "R": {
+          "header": "Reviewer",
+          "is_formula_in_row1": false
+        },
+        "S": {
+          "header": "Last reviewed",
+          "is_formula_in_row1": false
+        },
+        "T": {
+          "header": "Source ID check",
+          "is_formula_in_row1": true
+        }
+      }
+    },
+    {
+      "name": "tblOnboardingRequirements",
+      "sheet": "Onboarding Evidence Requirement",
+      "ref": "A5:Q32",
+      "header_row": 5,
+      "first_data_row": 6,
+      "last_data_row": 32,
+      "columns": {
+        "A": {
+          "header": "Requirement ID",
+          "is_formula_in_row1": false
+        },
+        "B": {
+          "header": "Requirement domain",
+          "is_formula_in_row1": false
+        },
+        "C": {
+          "header": "Requirement",
+          "is_formula_in_row1": false
+        },
+        "D": {
+          "header": "Why required",
+          "is_formula_in_row1": false
+        },
+        "E": {
+          "header": "Assessment stage",
+          "is_formula_in_row1": false
+        },
+        "F": {
+          "header": "Required evidence",
+          "is_formula_in_row1": false
+        },
+        "G": {
+          "header": "Responsible function",
+          "is_formula_in_row1": false
+        },
+        "H": {
+          "header": "Blocking for controlled evaluation?",
+          "is_formula_in_row1": false
+        },
+        "I": {
+          "header": "Blocking for production?",
+          "is_formula_in_row1": false
+        },
+        "J": {
+          "header": "Applicable model / service route (if assessed)",
+          "is_formula_in_row1": false
+        },
+        "K": {
+          "header": "Request status",
+          "is_formula_in_row1": false
+        },
+        "L": {
+          "header": "Evidence received date",
+          "is_formula_in_row1": false
+        },
+        "M": {
+          "header": "Review outcome",
+          "is_formula_in_row1": false
+        },
+        "N": {
+          "header": "Conditions or remediation",
+          "is_formula_in_row1": false
+        },
+        "O": {
+          "header": "Owner",
+          "is_formula_in_row1": false
+        },
+        "P": {
+          "header": "Target date",
+          "is_formula_in_row1": false
+        },
+        "Q": {
+          "header": "Notes",
+          "is_formula_in_row1": false
+        }
+      }
+    }
+  ],
+  "defined_names": {
+    "AssessmentLevel": {
+      "name": "AssessmentLevel",
+      "refers_to": "'Lists and Definitions'!$B$192:$B$193",
+      "values": [
+        "Model-level",
+        "Model + service-route"
+      ]
+    },
+    "AssessmentStage": {
+      "name": "AssessmentStage",
+      "refers_to": "'Lists and Definitions'!$B$58:$B$65",
+      "values": [
+        "Vendor due diligence",
+        "Contracting",
+        "Privacy review",
+        "Security review",
+        "Technology onboarding",
+        "Model validation",
+        "Use-case approval",
+        "Production readiness"
+      ]
+    },
+    "AssessmentStatus": {
+      "name": "AssessmentStatus",
+      "refers_to": "'Lists and Definitions'!$B$132:$B$137",
+      "values": [
+        "Not Started",
+        "In Progress",
+        "Under Review",
+        "Completed",
+        "Reassessment Required",
+        "Archived"
+      ]
+    },
+    "ConfirmedAlleged": {
+      "name": "ConfirmedAlleged",
+      "refers_to": "'Lists and Definitions'!$B$151:$B$154",
+      "values": [
+        "Confirmed",
+        "Credibly reported",
+        "Alleged",
+        "Disputed"
+      ]
+    },
+    "CriterionRiskProfile": {
+      "name": "CriterionRiskProfile",
+      "refers_to": "'Lists and Definitions'!$B$21:$B$26",
+      "values": [
+        "Low observed risk",
+        "Moderate observed risk",
+        "High observed risk",
+        "Critical observed risk",
+        "Indeterminate",
+        "Assessment incomplete"
+      ]
+    },
+    "CurrentStatus": {
+      "name": "CurrentStatus",
+      "refers_to": "'Lists and Definitions'!$B$146:$B$148",
+      "values": [
+        "Yes",
+        "No",
+        "Unclear"
+      ]
+    },
+    "DataClassification": {
+      "name": "DataClassification",
+      "refers_to": "'Lists and Definitions'!$B$104:$B$108",
+      "values": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Restricted",
+        "Synthetic"
+      ]
+    },
+    "DeliveryRoute": {
+      "name": "DeliveryRoute",
+      "refers_to": "'Lists and Definitions'!$B$96:$B$101",
+      "values": [
+        "Developer API",
+        "Managed Cloud Service",
+        "Downloadable Weights",
+        "Self-hosted",
+        "Enterprise Application",
+        "Other"
+      ]
+    },
+    "EventStatus": {
+      "name": "EventStatus",
+      "refers_to": "'Lists and Definitions'!$B$89:$B$93",
+      "values": [
+        "Open",
+        "Remediation reported",
+        "Resolved",
+        "Under investigation",
+        "Unknown"
+      ]
+    },
+    "EventType": {
+      "name": "EventType",
+      "refers_to": "'Lists and Definitions'!$B$77:$B$86",
+      "values": [
+        "Security incident",
+        "Privacy incident",
+        "Regulatory action",
+        "Legal dispute",
+        "IP or training-data dispute",
+        "Service outage",
+        "Model-safety incident",
+        "Misrepresentation or documentation issue",
+        "Sanctions or export restriction",
+        "Other"
+      ]
+    },
+    "EvidenceAvailability": {
+      "name": "EvidenceAvailability",
+      "refers_to": "'Lists and Definitions'!$B$5:$B$9",
+      "values": [
+        "Available",
+        "Partially available",
+        "Not publicly disclosed",
+        "Conflicting",
+        "Not applicable"
+      ]
+    },
+    "EvidenceConfidence": {
+      "name": "EvidenceConfidence",
+      "refers_to": "'Lists and Definitions'!$B$35:$B$37",
+      "values": [
+        "High",
+        "Moderate",
+        "Low"
+      ]
+    },
+    "EvidenceIDs": {
+      "name": "EvidenceIDs",
+      "refers_to": "'Evidence Register'!$A$6:$A$1000"
+    },
+    "EvidenceRelationship": {
+      "name": "EvidenceRelationship",
+      "refers_to": "'Lists and Definitions'!$B$46:$B$49",
+      "values": [
+        "Supports",
+        "Contradicts",
+        "Mixed",
+        "Context only"
+      ]
+    },
+    "EvidenceStatus": {
+      "name": "EvidenceStatus",
+      "refers_to": "'Lists and Definitions'!$B$140:$B$143",
+      "values": [
+        "Active",
+        "Superseded",
+        "Rejected",
+        "Pending review"
+      ]
+    },
+    "FindingSignificance": {
+      "name": "FindingSignificance",
+      "refers_to": "'Lists and Definitions'!$B$123:$B$125",
+      "values": [
+        "Critical",
+        "Material",
+        "Contextual"
+      ]
+    },
+    "MetadataAssessmentCompletionDate": {
+      "name": "MetadataAssessmentCompletionDate",
+      "refers_to": "'Assessment Metadata'!$C$20"
+    },
+    "MetadataAssessmentID": {
+      "name": "MetadataAssessmentID",
+      "refers_to": "'Assessment Metadata'!$C$5"
+    },
+    "MetadataAssessmentJurisdiction": {
+      "name": "MetadataAssessmentJurisdiction",
+      "refers_to": "'Assessment Metadata'!$C$11"
+    },
+    "MetadataAssessmentLevel": {
+      "name": "MetadataAssessmentLevel",
+      "refers_to": "'Assessment Metadata'!$C$23"
+    },
+    "MetadataAssessmentObjectStatement": {
+      "name": "MetadataAssessmentObjectStatement",
+      "refers_to": "'Assessment Metadata'!$B$37"
+    },
+    "MetadataAssessmentPurpose": {
+      "name": "MetadataAssessmentPurpose",
+      "refers_to": "'Assessment Metadata'!$C$14"
+    },
+    "MetadataAssessmentScope": {
+      "name": "MetadataAssessmentScope",
+      "refers_to": "'Assessment Metadata'!$C$15"
+    },
+    "MetadataAssessmentStartDate": {
+      "name": "MetadataAssessmentStartDate",
+      "refers_to": "'Assessment Metadata'!$C$19"
+    },
+    "MetadataAssessmentStatus": {
+      "name": "MetadataAssessmentStatus",
+      "refers_to": "'Assessment Metadata'!$C$22"
+    },
+    "MetadataDeliveryRoute": {
+      "name": "MetadataDeliveryRoute",
+      "refers_to": "'Assessment Metadata'!$C$27"
+    },
+    "MetadataDeveloper": {
+      "name": "MetadataDeveloper",
+      "refers_to": "'Assessment Metadata'!$C$9"
+    },
+    "MetadataExplicitExclusions": {
+      "name": "MetadataExplicitExclusions",
+      "refers_to": "'Assessment Metadata'!$C$16"
+    },
+    "MetadataLeadAssessor": {
+      "name": "MetadataLeadAssessor",
+      "refers_to": "'Assessment Metadata'!$C$17"
+    },
+    "MetadataModelAvailabilityType": {
+      "name": "MetadataModelAvailabilityType",
+      "refers_to": "'Assessment Metadata'!$C$10"
+    },
+    "MetadataModelReleaseDate": {
+      "name": "MetadataModelReleaseDate",
+      "refers_to": "'Assessment Metadata'!$C$8"
+    },
+    "MetadataModelVersionSnapshotFamily": {
+      "name": "MetadataModelVersionSnapshotFamily",
+      "refers_to": "'Assessment Metadata'!$C$7"
+    },
+    "MetadataOfficialModelName": {
+      "name": "MetadataOfficialModelName",
+      "refers_to": "'Assessment Metadata'!$C$6"
+    },
+    "MetadataPublicConfigurationOptions": {
+      "name": "MetadataPublicConfigurationOptions",
+      "refers_to": "'Assessment Metadata'!$C$31"
+    },
+    "MetadataPublicServiceTier": {
+      "name": "MetadataPublicServiceTier",
+      "refers_to": "'Assessment Metadata'!$C$30"
+    },
+    "MetadataReviewers": {
+      "name": "MetadataReviewers",
+      "refers_to": "'Assessment Metadata'!$C$18"
+    },
+    "MetadataRouteSpecificAssessment": {
+      "name": "MetadataRouteSpecificAssessment",
+      "refers_to": "'Assessment Metadata'!$C$26"
+    },
+    "MetadataRouteSpecificScopeLimitation": {
+      "name": "MetadataRouteSpecificScopeLimitation",
+      "refers_to": "'Assessment Metadata'!$C$32"
+    },
+    "MetadataServiceName": {
+      "name": "MetadataServiceName",
+      "refers_to": "'Assessment Metadata'!$C$29"
+    },
+    "MetadataServiceProviderDistributor": {
+      "name": "MetadataServiceProviderDistributor",
+      "refers_to": "'Assessment Metadata'!$C$28"
+    },
+    "MetadataTargetReassessmentDate": {
+      "name": "MetadataTargetReassessmentDate",
+      "refers_to": "'Assessment Metadata'!$C$21"
+    },
+    "ModelAvailabilityType": {
+      "name": "ModelAvailabilityType",
+      "refers_to": "'Lists and Definitions'!$B$186:$B$189",
+      "values": [
+        "Proprietary",
+        "Open-weight",
+        "Open-source",
+        "Other"
+      ]
+    },
+    "QuestionOutcome": {
+      "name": "QuestionOutcome",
+      "refers_to": "'Lists and Definitions'!$B$12:$B$18",
+      "values": [
+        "Supported",
+        "Supported with limitation",
+        "Adverse evidence identified",
+        "Insufficient public basis",
+        "Deferred to onboarding",
+        "Not applicable",
+        "Not assessed"
+      ]
+    },
+    "RecommendedRestriction": {
+      "name": "RecommendedRestriction",
+      "refers_to": "'Lists and Definitions'!$B$111:$B$120",
+      "values": [
+        "Public or synthetic data only",
+        "Non-production use only",
+        "No customer-facing deployment",
+        "No autonomous actions",
+        "No tool execution",
+        "No high-impact decisions",
+        "Human review required",
+        "Approved managed-cloud route only",
+        "Enhanced monitoring",
+        "Other documented restriction"
+      ]
+    },
+    "RemediationReported": {
+      "name": "RemediationReported",
+      "refers_to": "'Lists and Definitions'!$B$157:$B$160",
+      "values": [
+        "Yes",
+        "No",
+        "Partially",
+        "Unknown"
+      ]
+    },
+    "RequirementIDs": {
+      "name": "RequirementIDs",
+      "refers_to": "'Onboarding Evidence Requirement'!$A$6:$A$1000"
+    },
+    "RequirementStatus": {
+      "name": "RequirementStatus",
+      "refers_to": "'Lists and Definitions'!$B$68:$B$74",
+      "values": [
+        "Not requested",
+        "Requested",
+        "Received",
+        "Under review",
+        "Accepted",
+        "Rejected",
+        "Not applicable"
+      ]
+    },
+    "ReviewOutcome": {
+      "name": "ReviewOutcome",
+      "refers_to": "'Lists and Definitions'!$B$163:$B$167",
+      "values": [
+        "Satisfactory",
+        "Satisfactory with conditions",
+        "Unsatisfactory",
+        "Pending",
+        "Not applicable"
+      ]
+    },
+    "ReviewStatus": {
+      "name": "ReviewStatus",
+      "refers_to": "'Lists and Definitions'!$B$52:$B$55",
+      "values": [
+        "Not reviewed",
+        "Reviewed",
+        "Approved",
+        "Rework required"
+      ]
+    },
+    "RouteSpecificAssessmentOptions": {
+      "name": "RouteSpecificAssessmentOptions",
+      "refers_to": "'Lists and Definitions'!$B$128:$B$129",
+      "values": [
+        "Yes",
+        "No"
+      ]
+    },
+    "SourceAuthority": {
+      "name": "SourceAuthority",
+      "refers_to": "'Lists and Definitions'!$B$40:$B$43",
+      "values": [
+        "Primary or official",
+        "Independent authoritative",
+        "Credible secondary",
+        "Other"
+      ]
+    },
+    "SourceType": {
+      "name": "SourceType",
+      "refers_to": "'Lists and Definitions'!$B$170:$B$183",
+      "values": [
+        "Legal terms or policy",
+        "Model or system card",
+        "Technical report",
+        "API documentation",
+        "Trust centre or certificate",
+        "Status or incident page",
+        "Government or regulator record",
+        "Court record",
+        "Peer-reviewed research",
+        "Independent evaluation",
+        "Security research",
+        "Specialist reporting",
+        "Search log",
+        "Other"
+      ]
+    },
+    "YesNo": {
+      "name": "YesNo",
+      "refers_to": "'Lists and Definitions'!$B$128:$B$129",
+      "values": [
+        "Yes",
+        "No"
+      ]
+    }
+  },
+  "superseded_v2_names": {
+    "ListWorkflowStatus": {
+      "name": "ListWorkflowStatus",
+      "refers_to": "'Lists and Definitions'!$B$223:$B$233",
+      "values": [
+        "01 - Submitted",
+        "02 - Boundary Approval Pending",
+        "03 - Research Queued",
+        "04 - Research In Progress",
+        "05 - Populating Workbook",
+        "06 - QA Check",
+        "07 - In Human Review",
+        "08 - Rework Required",
+        "09 - Approved for Publication",
+        "10 - Published",
+        "11 - Reassessment Due"
+      ]
+    },
+    "MetadataOrchestrationRef": {
+      "name": "MetadataOrchestrationRef",
+      "refers_to": "'Assessment Metadata'!$C$50"
+    },
+    "MetadataWorkflowStatus": {
+      "name": "MetadataWorkflowStatus",
+      "refers_to": "'Assessment Metadata'!$C$49"
+    }
+  },
+  "questions_by_criterion": {
+    "C1": [
+      {
+        "row": 6,
+        "question_id": "C1-Q01",
+        "criterion": "C1. Model identity, provenance and provider",
+        "public_evidence_question": "Are the official model name and exact version, snapshot or family reliably identifiable?",
+        "why_risk_relevant": "Prevents assessment of an ambiguous or substituted model offering.",
+        "expected_public_sources": "Official model page; model card; release notes; repository",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 7,
+        "question_id": "C1-Q02",
+        "criterion": "C1. Model identity, provenance and provider",
+        "public_evidence_question": "Are the developer and model identity publicly identifiable and, where Route-Specific Assessment? is Yes, are the delivery route and service provider / distributor publicly identifiable?",
+        "why_risk_relevant": "Establishes accountable model parties and, only where applicable, the exact route to which route-specific evidence applies.",
+        "expected_public_sources": "Official service documentation; provider legal pages; product catalogue",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 8,
+        "question_id": "C1-Q03",
+        "criterion": "C1. Model identity, provenance and provider",
+        "public_evidence_question": "Is an official model card, system card, technical report or equivalent available, and are official releases or repositories attributable to the developer?",
+        "why_risk_relevant": "Provides an authoritative baseline for identity, intended use and technical claims.",
+        "expected_public_sources": "Official model/system card; technical report; signed release; official repository",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 9,
+        "question_id": "C1-Q04",
+        "criterion": "C1. Model identity, provenance and provider",
+        "public_evidence_question": "Is the model’s high-level architecture, derivation or relationship to predecessor models publicly documented?",
+        "why_risk_relevant": "Supports provenance understanding without requiring complete proprietary lineage.",
+        "expected_public_sources": "Technical report; model card; release note; official repository",
+        "finding_significance": "Contextual"
+      },
+      {
+        "row": 10,
+        "question_id": "C1-Q05",
+        "criterion": "C1. Model identity, provenance and provider",
+        "public_evidence_question": "Does credible public evidence identify material ownership, provenance, training-input or misrepresentation disputes relevant to the exact offering?",
+        "why_risk_relevant": "Material disputes may undermine identity, rights or trust in the assessed offering.",
+        "expected_public_sources": "Court/regulator records; official statements; credible investigative or specialist reporting",
+        "finding_significance": "Critical"
+      }
+    ],
+    "C2": [
+      {
+        "row": 11,
+        "question_id": "C2-Q01",
+        "criterion": "C2. Legal availability, jurisdiction and regulatory posture",
+        "public_evidence_question": "Are the developer’s principal jurisdiction and publicly identifiable legal entity stated and, where a route is assessed, are the provider’s governing law and dispute jurisdiction stated?",
+        "why_risk_relevant": "Clarifies the public legal context for the model and any specified route while deferring full ownership and entity verification.",
+        "expected_public_sources": "Official corporate pages; service terms; privacy notice; company register",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 12,
+        "question_id": "C2-Q02",
+        "criterion": "C2. Legal availability, jurisdiction and regulatory posture",
+        "public_evidence_question": "Is an applicable model licence publicly available and does it permit anticipated commercial or enterprise evaluation in the Assessment Jurisdiction; where Route-Specific Assessment? is Yes, are applicable route terms also available?",
+        "why_risk_relevant": "An identifiable model licence and legally available route, where applicable, are fundamental to characterising legal and regulatory risk.",
+        "expected_public_sources": "Service terms; licence; enterprise terms summary; distribution terms",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 13,
+        "question_id": "C2-Q03",
+        "criterion": "C2. Legal availability, jurisdiction and regulatory posture",
+        "public_evidence_question": "Are material geographic, customer, sector or use restrictions—including applicable sanctions, export restrictions or government prohibitions—publicly documented?",
+        "why_risk_relevant": "Restrictions may create a severe constraint or require narrower recommended restrictions and downstream review.",
+        "expected_public_sources": "Official terms; government/regulator/sanctions records; export notices",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 14,
+        "question_id": "C2-Q04",
+        "criterion": "C2. Legal availability, jurisdiction and regulatory posture",
+        "public_evidence_question": "Does credible public evidence identify material regulatory actions affecting the developer, model or, where assessed, the specified service route?",
+        "why_risk_relevant": "Current regulatory action may create material legal or regulatory risk for the model or a particular route.",
+        "expected_public_sources": "Regulator decisions; government notices; court records; provider response",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 15,
+        "question_id": "C2-Q05",
+        "criterion": "C2. Legal availability, jurisdiction and regulatory posture",
+        "public_evidence_question": "Are material model-access, licence-change or termination rights publicly stated and, where a route is assessed, are material service suspension or modification rights stated?",
+        "why_risk_relevant": "These rights affect continuity and reliance; contractual mitigation remains downstream.",
+        "expected_public_sources": "Applicable service terms; acceptable-use policy; deprecation policy",
+        "finding_significance": "Material"
+      }
+    ],
+    "C3": [
+      {
+        "row": 16,
+        "question_id": "C3-Q01",
+        "criterion": "C3. Publicly stated data handling and service geography",
+        "public_evidence_question": "Where Route-Specific Assessment? is Yes, does the provider publicly state whether prompts or outputs may be used for training or service improvement and whether a no-training or opt-out option exists; otherwise select Not applicable?",
+        "why_risk_relevant": "Route-specific public data-use statements shape the service evaluation envelope; activation remains for onboarding.",
+        "expected_public_sources": "Privacy policy; service terms; API data-use policy; enterprise documentation",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 17,
+        "question_id": "C3-Q02",
+        "criterion": "C3. Publicly stated data handling and service geography",
+        "public_evidence_question": "Where Route-Specific Assessment? is Yes, is default retention stated and is zero or configurable retention publicly advertised for the assessed route or tier; otherwise select Not applicable?",
+        "why_risk_relevant": "Route-specific retention claims inform conditions without assuming a customer configuration.",
+        "expected_public_sources": "Data retention documentation; API policy; enterprise tier documentation",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 18,
+        "question_id": "C3-Q03",
+        "criterion": "C3. Publicly stated data handling and service geography",
+        "public_evidence_question": "Where Route-Specific Assessment? is Yes, are principal processing or storage regions and a public subprocessor list identified for the assessed service; otherwise select Not applicable?",
+        "why_risk_relevant": "Provides a public route-specific geography and supply-chain baseline; exact customer routing remains downstream.",
+        "expected_public_sources": "Privacy notice; regional documentation; subprocessor list; trust centre",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 19,
+        "question_id": "C3-Q04",
+        "criterion": "C3. Publicly stated data handling and service geography",
+        "public_evidence_question": "Where Route-Specific Assessment? is Yes, are material human-review practices for prompts, outputs, abuse monitoring or support publicly described; otherwise select Not applicable?",
+        "why_risk_relevant": "Human access is a route-specific consideration that can affect confidentiality and evaluation restrictions.",
+        "expected_public_sources": "Privacy policy; safety/abuse documentation; support terms",
+        "finding_significance": "Material"
+      }
+    ],
+    "C4": [
+      {
+        "row": 20,
+        "question_id": "C4-Q01",
+        "criterion": "C4. Licensing, usage rights and public legal terms",
+        "public_evidence_question": "Is the applicable model licence identifiable and does it permit the anticipated commercial use; where Route-Specific Assessment? is Yes, is the applicable service agreement also identifiable?",
+        "why_risk_relevant": "A valid model usage-rights route and any specified service-route terms are fundamental to characterising licensing and usage-rights risk.",
+        "expected_public_sources": "Model licence; service agreement; distribution terms; official repository",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 21,
+        "question_id": "C4-Q02",
+        "criterion": "C4. Licensing, usage rights and public legal terms",
+        "public_evidence_question": "Are rights and restrictions for model use and outputs publicly stated and, where a route is assessed, are provider rights over customer inputs and customer rights over outputs stated?",
+        "why_risk_relevant": "Clarifies public allocations of rights at model level and, where applicable, for the specified service route.",
+        "expected_public_sources": "Service terms; IP terms; privacy/data-use terms",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 22,
+        "question_id": "C4-Q03",
+        "criterion": "C4. Licensing, usage rights and public legal terms",
+        "public_evidence_question": "Are material acceptable-use restrictions, including prohibited or high-impact uses, documented?",
+        "why_risk_relevant": "Restrictions inform the permissible use boundary and recommended restrictions or considerations.",
+        "expected_public_sources": "Acceptable-use policy; licence restrictions; safety policy",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 23,
+        "question_id": "C4-Q04",
+        "criterion": "C4. Licensing, usage rights and public legal terms",
+        "public_evidence_question": "Are material accuracy, non-infringement and warranty disclaimers, and any public IP indemnity obligations, stated?",
+        "why_risk_relevant": "Disclosures identify legal limitations while negotiated protections remain for contracting.",
+        "expected_public_sources": "Service terms; licence; indemnity terms; product documentation",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 24,
+        "question_id": "C4-Q05",
+        "criterion": "C4. Licensing, usage rights and public legal terms",
+        "public_evidence_question": "Are publicly applicable model-licence terms and, where a route is assessed, service liability limitations materially incompatible with regulated institutional evaluation?",
+        "why_risk_relevant": "Affirmative incompatibility may create material or critical licensing risk; absence of negotiated protection remains deferred.",
+        "expected_public_sources": "Applicable terms; liability clauses; official legal FAQs",
+        "finding_significance": "Critical"
+      }
+    ],
+    "C5": [
+      {
+        "row": 25,
+        "question_id": "C5-Q01",
+        "criterion": "C5. Public security posture and adverse record",
+        "public_evidence_question": "Does the developer maintain public security information relevant to the model and, where a route is assessed, does the provider maintain a public trust centre with scoped certification claims?",
+        "why_risk_relevant": "Provides public security maturity signals at the appropriate model or route level while restricted reports remain downstream.",
+        "expected_public_sources": "Trust centre; certificate register; certification statement",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 26,
+        "question_id": "C5-Q02",
+        "criterion": "C5. Public security posture and adverse record",
+        "public_evidence_question": "Where Route-Specific Assessment? is Yes, are high-level encryption and access-control practices publicly described for the assessed service; otherwise select Not applicable?",
+        "why_risk_relevant": "These controls are service-route characteristics; restricted implementation evidence remains downstream.",
+        "expected_public_sources": "Security documentation; trust centre; technical documentation",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 27,
+        "question_id": "C5-Q03",
+        "criterion": "C5. Public security posture and adverse record",
+        "public_evidence_question": "Is a vulnerability-disclosure policy or bug-bounty mechanism publicly available?",
+        "why_risk_relevant": "Signals a channel for vulnerability reporting and remediation.",
+        "expected_public_sources": "Security.txt; vulnerability disclosure policy; bug-bounty page",
+        "finding_significance": "Contextual"
+      },
+      {
+        "row": 28,
+        "question_id": "C5-Q04",
+        "criterion": "C5. Public security posture and adverse record",
+        "public_evidence_question": "Are material publicly reported security incidents or unresolved vulnerabilities identified, and does credible evidence describe remediation?",
+        "why_risk_relevant": "Material unresolved exposure may require significant restrictions, escalation or downstream verification.",
+        "expected_public_sources": "Official incident page; regulator/government notice; CVE/security research; provider response",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 29,
+        "question_id": "C5-Q05",
+        "criterion": "C5. Public security posture and adverse record",
+        "public_evidence_question": "Are material regulatory or enforcement actions relating to security or privacy identified for the developer, model or, where assessed, the specified service?",
+        "why_risk_relevant": "Public actions may create material risk for the model or only for a specified route.",
+        "expected_public_sources": "Regulator decisions; court records; official enforcement releases",
+        "finding_significance": "Critical"
+      }
+    ],
+    "C6": [
+      {
+        "row": 30,
+        "question_id": "C6-Q01",
+        "criterion": "C6. Model transparency, evaluation and limitations",
+        "public_evidence_question": "Are intended uses, prohibited or discouraged uses, and fundamental model limitations publicly documented?",
+        "why_risk_relevant": "A defensible risk profile requires a basic public description of intended uses and material limitations.",
+        "expected_public_sources": "Model/system card; safety policy; technical report; acceptable-use policy",
+        "finding_significance": "Critical"
+      },
+      {
+        "row": 31,
+        "question_id": "C6-Q02",
+        "criterion": "C6. Model transparency, evaluation and limitations",
+        "public_evidence_question": "Is high-level training-data composition or data-source methodology described without requiring disclosure of complete proprietary datasets?",
+        "why_risk_relevant": "Supports understanding of provenance and likely limitations at an appropriate public-evidence level.",
+        "expected_public_sources": "Technical report; model card; data statement; research paper",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 32,
+        "question_id": "C6-Q03",
+        "criterion": "C6. Model transparency, evaluation and limitations",
+        "public_evidence_question": "Are benchmark results published with benchmark names, datasets and evaluation settings sufficiently identified?",
+        "why_risk_relevant": "Allows claims to be interpreted and compared without treating benchmark scores as risk scores.",
+        "expected_public_sources": "Technical report; model card; evaluation repository",
+        "finding_significance": "Contextual"
+      },
+      {
+        "row": 33,
+        "question_id": "C6-Q04",
+        "criterion": "C6. Model transparency, evaluation and limitations",
+        "public_evidence_question": "Are safety evaluations, red-team results or harmful-capability evaluations publicly reported?",
+        "why_risk_relevant": "Identifies tested hazards, known gaps and candidate operating restrictions.",
+        "expected_public_sources": "System card; safety report; red-team report; recognised evaluation",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 34,
+        "question_id": "C6-Q05",
+        "criterion": "C6. Model transparency, evaluation and limitations",
+        "public_evidence_question": "Are relevant multilingual or regional capabilities, version history and material official-source inconsistencies documented, and are significant claims supported or challenged by credible independent evaluation?",
+        "why_risk_relevant": "Establishes regional applicability, change traceability and the reliability of major claims.",
+        "expected_public_sources": "Release notes; change log; official documentation; peer-reviewed research; independent evaluations",
+        "finding_significance": "Material"
+      }
+    ],
+    "C7": [
+      {
+        "row": 35,
+        "question_id": "C7-Q01",
+        "criterion": "C7. Operational maturity, continuity signals and concentration",
+        "public_evidence_question": "Where Route-Specific Assessment? is Yes, is a public status page available with meaningful incident or outage history for the assessed service; otherwise select Not applicable?",
+        "why_risk_relevant": "Service continuity evidence applies only when a specific service route is assessed.",
+        "expected_public_sources": "Official status page; incident history; service health documentation",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 36,
+        "question_id": "C7-Q02",
+        "criterion": "C7. Operational maturity, continuity signals and concentration",
+        "public_evidence_question": "Are model deprecation or migration notices publicly documented and, where a route is assessed, are API versioning or service change-notification practices documented?",
+        "why_risk_relevant": "Supports model continuity assessment and, where applicable, route-specific change planning.",
+        "expected_public_sources": "Deprecation policy; release notes; API versioning documentation; migration notices",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 37,
+        "question_id": "C7-Q03",
+        "criterion": "C7. Operational maturity, continuity signals and concentration",
+        "public_evidence_question": "Are alternative model availability or deployment routes publicly documented, and is material dependence on a single proprietary route evident?",
+        "why_risk_relevant": "Identifies model-level route concentration without presuming that a particular service route is in scope.",
+        "expected_public_sources": "Official product catalogue; cloud marketplaces; deployment documentation",
+        "finding_significance": "Contextual"
+      },
+      {
+        "row": 38,
+        "question_id": "C7-Q04",
+        "criterion": "C7. Operational maturity, continuity signals and concentration",
+        "public_evidence_question": "Is there credible public evidence of sustained provider, platform or ecosystem support?",
+        "why_risk_relevant": "Sustained support is a continuity signal, not a substitute for audited financial viability.",
+        "expected_public_sources": "Release history; public roadmap; ecosystem documentation; recognised reporting",
+        "finding_significance": "Contextual"
+      }
+    ],
+    "C8": [
+      {
+        "row": 39,
+        "question_id": "C8-Q01",
+        "criterion": "C8. Responsible AI and known model-behaviour concerns",
+        "public_evidence_question": "Does the provider publish responsible-AI, safety or model-behaviour documentation covering harmful capabilities and known bias, toxicity, hallucination, privacy or misuse limitations?",
+        "why_risk_relevant": "Identifies known behaviours and controls relevant to a restricted evaluation envelope.",
+        "expected_public_sources": "Responsible-AI policy; system/model card; safety report; technical report",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 40,
+        "question_id": "C8-Q02",
+        "criterion": "C8. Responsible AI and known model-behaviour concerns",
+        "public_evidence_question": "Do credible independent studies or public incident records identify material model-behaviour concerns or misuse events relevant to the exact model and, where assessed, the specified route?",
+        "why_risk_relevant": "Distinguishes model-level behaviour evidence from route-specific incidents or controls.",
+        "expected_public_sources": "Peer-reviewed research; recognised evaluations; incident records; credible specialist reporting",
+        "finding_significance": "Material"
+      },
+      {
+        "row": 41,
+        "question_id": "C8-Q03",
+        "criterion": "C8. Responsible AI and known model-behaviour concerns",
+        "public_evidence_question": "Do public restrictions or recommendations require prohibiting high-impact or autonomous uses, requiring human oversight, or otherwise defining an initial controlled-evaluation envelope?",
+        "why_risk_relevant": "Translates public limitations into candidate-level operating restrictions without performing a full use-case assessment.",
+        "expected_public_sources": "Acceptable-use policy; system card; regulator guidance; safety documentation",
+        "finding_significance": "Material"
+      }
+    ]
+  },
+  "onboarding_requirements": [
+    {
+      "row": 6,
+      "requirement_id": "ONB-001",
+      "requirement_domain": "Governance",
+      "requirement": "Corporate ownership and beneficial ownership confirmation",
+      "assessment_stage": "Vendor due diligence",
+      "responsible_function": "Third-Party Risk"
+    },
+    {
+      "row": 7,
+      "requirement_id": "ONB-002",
+      "requirement_domain": "Legal & Regulatory",
+      "requirement": "Formal sanctions and export-control screening",
+      "assessment_stage": "Vendor due diligence",
+      "responsible_function": "Compliance"
+    },
+    {
+      "row": 8,
+      "requirement_id": "ONB-003",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "Customer-specific DPA",
+      "assessment_stage": "Privacy review",
+      "responsible_function": "Privacy / Legal"
+    },
+    {
+      "row": 9,
+      "requirement_id": "ONB-004",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "Cross-border transfer assessment",
+      "assessment_stage": "Privacy review",
+      "responsible_function": "Privacy / Legal"
+    },
+    {
+      "row": 10,
+      "requirement_id": "ONB-005",
+      "requirement_domain": "Technology & Operations",
+      "requirement": "Complete data-flow diagram",
+      "assessment_stage": "Technology onboarding",
+      "responsible_function": "Technology Architecture"
+    },
+    {
+      "row": 11,
+      "requirement_id": "ONB-006",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "Inference, logging, backup and failover locations",
+      "assessment_stage": "Privacy review",
+      "responsible_function": "Privacy / Technology"
+    },
+    {
+      "row": 12,
+      "requirement_id": "ONB-007",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "Customer-specific subprocessor commitments",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Legal / Privacy"
+    },
+    {
+      "row": 13,
+      "requirement_id": "ONB-008",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "No-training configuration verification",
+      "assessment_stage": "Technology onboarding",
+      "responsible_function": "Technology / Privacy"
+    },
+    {
+      "row": 14,
+      "requirement_id": "ONB-009",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "Retention or zero-data-retention configuration verification",
+      "assessment_stage": "Technology onboarding",
+      "responsible_function": "Technology / Privacy"
+    },
+    {
+      "row": 15,
+      "requirement_id": "ONB-010",
+      "requirement_domain": "Security",
+      "requirement": "SOC 2 Type II or equivalent assurance",
+      "assessment_stage": "Security review",
+      "responsible_function": "Information Security"
+    },
+    {
+      "row": 16,
+      "requirement_id": "ONB-011",
+      "requirement_domain": "Security",
+      "requirement": "ISO 27001 certificate and service scope",
+      "assessment_stage": "Security review",
+      "responsible_function": "Information Security"
+    },
+    {
+      "row": 17,
+      "requirement_id": "ONB-012",
+      "requirement_domain": "Security",
+      "requirement": "Penetration-test summary",
+      "assessment_stage": "Security review",
+      "responsible_function": "Information Security"
+    },
+    {
+      "row": 18,
+      "requirement_id": "ONB-013",
+      "requirement_domain": "Security",
+      "requirement": "Encryption and key-management architecture",
+      "assessment_stage": "Security review",
+      "responsible_function": "Information Security / Architecture"
+    },
+    {
+      "row": 19,
+      "requirement_id": "ONB-014",
+      "requirement_domain": "Security",
+      "requirement": "Tenancy and privileged-access controls",
+      "assessment_stage": "Security review",
+      "responsible_function": "Information Security"
+    },
+    {
+      "row": 20,
+      "requirement_id": "ONB-015",
+      "requirement_domain": "Security",
+      "requirement": "Incident root-cause and remediation evidence",
+      "assessment_stage": "Security review",
+      "responsible_function": "Information Security"
+    },
+    {
+      "row": 21,
+      "requirement_id": "ONB-016",
+      "requirement_domain": "Contracting",
+      "requirement": "Incident-notification obligations",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Legal / Information Security"
+    },
+    {
+      "row": 22,
+      "requirement_id": "ONB-017",
+      "requirement_domain": "Business Continuity",
+      "requirement": "SLA, RTO and RPO",
+      "assessment_stage": "Production readiness",
+      "responsible_function": "Technology / Procurement"
+    },
+    {
+      "row": 23,
+      "requirement_id": "ONB-018",
+      "requirement_domain": "Technology & Operations",
+      "requirement": "Model change and deprecation notice",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Legal / Technology"
+    },
+    {
+      "row": 24,
+      "requirement_id": "ONB-019",
+      "requirement_domain": "Privacy & Data",
+      "requirement": "Data deletion confirmation",
+      "assessment_stage": "Privacy review",
+      "responsible_function": "Privacy / Technology"
+    },
+    {
+      "row": 25,
+      "requirement_id": "ONB-020",
+      "requirement_domain": "Technology & Operations",
+      "requirement": "Exit and portability arrangements",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Procurement / Technology"
+    },
+    {
+      "row": 26,
+      "requirement_id": "ONB-021",
+      "requirement_domain": "Contracting",
+      "requirement": "IP indemnity",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Legal"
+    },
+    {
+      "row": 27,
+      "requirement_id": "ONB-022",
+      "requirement_domain": "Contracting",
+      "requirement": "Liability caps",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Legal / Procurement"
+    },
+    {
+      "row": 28,
+      "requirement_id": "ONB-023",
+      "requirement_domain": "Legal & Regulatory",
+      "requirement": "Audit and regulatory access rights",
+      "assessment_stage": "Contracting",
+      "responsible_function": "Legal / Compliance"
+    },
+    {
+      "row": 29,
+      "requirement_id": "ONB-024",
+      "requirement_domain": "Business Continuity",
+      "requirement": "Business continuity evidence",
+      "assessment_stage": "Production readiness",
+      "responsible_function": "Business Continuity / Technology"
+    },
+    {
+      "row": 30,
+      "requirement_id": "ONB-025",
+      "requirement_domain": "Model Risk",
+      "requirement": "Technical model evaluation",
+      "assessment_stage": "Model validation",
+      "responsible_function": "Model Risk / Data Science"
+    },
+    {
+      "row": 31,
+      "requirement_id": "ONB-026",
+      "requirement_domain": "Responsible AI",
+      "requirement": "Use-case-specific responsible AI assessment",
+      "assessment_stage": "Use-case approval",
+      "responsible_function": "Responsible AI / Business Owner"
+    },
+    {
+      "row": 32,
+      "requirement_id": "ONB-027",
+      "requirement_domain": "Technology & Operations",
+      "requirement": "Production monitoring requirements",
+      "assessment_stage": "Production readiness",
+      "responsible_function": "Technology / Model Risk"
+    }
+  ],
+  "exact_formulas": {
+    "Assessment Metadata": {
+      "C23": "=IF(C26=\"\",\"\",IF(C26=\"Yes\",\"Model + service-route\",\"Model-level\"))",
+      "B37": "=IF(OR(C6=\"\",C7=\"\",C9=\"\",C11=\"\"),\"Complete the required Model Identity fields to generate the assessment object.\",CONCATENATE(\"This assessment evaluates \",C6,\" \",C7,\", developed by \",C9,\", using publicly available evidence to characterise criterion-level risk for publication in the Foundation Model Catalogue within \",C11,\". \",\"All evaluated models are published regardless of findings; publication records the assessment and does not constitute endorsement or approval of any provider, contract, service configuration, deployment or use case.\",IF(C26=\"Yes\",CONCATENATE(\" The assessment also considers publicly available evidence applicable specifically to \",IF(C29=\"\",\"[service name not completed]\",C29),\" provided by \",IF(C28=\"\",\"[service provider / distributor not completed]\",C28),\" via \",IF(C27=\"\",\"[delivery route not completed]\",C27),\". Route-specific conclusions apply only to that service route.\"),\"\")))",
+      "C43": "=IF(COUNTA(C5,C6,C7,C9,C10,C11,C14,C15,C16,C17,C19,C21,C22,C26)<14,\"INCOMPLETE - complete all required model and assessment fields\",\"OK\")",
+      "C44": "=IF(C21=\"\",\"Target reassessment date not set\",IF(C21<TODAY(),\"EXPIRED - reassessment required\",\"Current\"))",
+      "C45": "=IF(C26=\"\",\"INCOMPLETE - select Yes or No\",IF(C26=\"No\",\"Not applicable\",IF(COUNTA(C27,C28,C29,C32)<4,\"INCOMPLETE - complete required route-specific fields\",\"OK\")))"
+    },
+    "Public-Evidence Assessment": {
+      "A6": "='Assessment Metadata'!$C$5",
+      "W6": "=IF(OR($N6=\"\",$N6=\"Not assessed\",$N6=\"Deferred to onboarding\",$N6=\"Not applicable\"),\"Not required\",IF($L6=\"\",\"Missing Evidence IDs\",IF(ISNUMBER(SEARCH(\",\",$L6)),\"Manual check required\",IF(COUNTIF('Evidence Register'!$A$6:$A$1000,$L6)=1,\"OK\",\"Invalid Evidence ID\"))))",
+      "X6": "=IF(OR($N6=\"Deferred to onboarding\",$P6=\"Yes\"),IF($Q6=\"\",\"Missing Requirement ID\",IF(ISNUMBER(SEARCH(\",\",$Q6)),\"Manual check required\",IF(COUNTIF('Onboarding Evidence Requirement'!$A$6:$A$1000,$Q6)=1,\"OK\",\"Invalid Requirement ID\"))),\"Not required\")",
+      "Y6": "=IF(AND(OR($N6=\"Supported\",$N6=\"Supported with limitation\",$N6=\"Adverse evidence identified\",$N6=\"Insufficient public basis\"),$L6=\"\"),\"Missing Evidence IDs; \",\"\")&IF(OR(AND($J6=\"Yes\",$N6<>\"Adverse evidence identified\"),AND($N6=\"Adverse evidence identified\",$J6<>\"Yes\")),\"Adverse evidence/outcome mismatch; \",\"\")&IF(AND($J6=\"Yes\",$K6=\"\"),\"Adverse finding lacks risk implication; \",\"\")&IF(AND(OR($N6=\"Supported with limitation\",$G6=\"Partially available\",$G6=\"Conflicting\",$M6=\"Low\",$N6=\"Insufficient public basis\"),$I6=\"\"),\"Evidence Limitation required; \",\"\")&IF(AND(OR($N6=\"Deferred to onboarding\",$P6=\"Yes\"),$Q6=\"\"),\"Downstream matter lacks Requirement ID; \",\"\")&IF(OR($N6=\"Not assessed\",$T6=\"Not reviewed\",$T6=\"Rework required\"),\"Incomplete review; \",\"\")&IF($W6=\"Invalid Evidence ID\",\"Invalid Evidence ID; \",IF($W6=\"Manual check required\",\"Manually verify comma-separated Evidence IDs; \",\"\"))&IF($X6=\"Invalid Requirement ID\",\"Invalid Requirement ID; \",IF($X6=\"Manual check required\",\"Manually verify comma-separated Requirement IDs; \",\"\"))"
+    },
+    "Criterion Summary": {
+      "C14": "=COUNTIF('Public-Evidence Assessment'!$B$6:$B$41,$A14)",
+      "D14": "=COUNTIFS('Public-Evidence Assessment'!$B$6:$B$41,$A14,'Public-Evidence Assessment'!$N$6:$N$41,\"Supported\")",
+      "E14": "=COUNTIFS('Public-Evidence Assessment'!$B$6:$B$41,$A14,'Public-Evidence Assessment'!$N$6:$N$41,\"Supported with limitation\")",
+      "F14": "=COUNTIFS('Public-Evidence Assessment'!$B$6:$B$41,$A14,'Public-Evidence Assessment'!$N$6:$N$41,\"Adverse evidence identified\")",
+      "G14": "=COUNTIFS('Public-Evidence Assessment'!$B$6:$B$41,$A14,'Public-Evidence Assessment'!$N$6:$N$41,\"Insufficient public basis\")",
+      "H14": "=COUNTIFS('Public-Evidence Assessment'!$B$6:$B$41,$A14,'Public-Evidence Assessment'!$N$6:$N$41,\"Deferred to onboarding\")",
+      "I14": "=COUNTIFS('Public-Evidence Assessment'!$B$6:$B$41,$A14,'Public-Evidence Assessment'!$N$6:$N$41,\"Not assessed\")",
+      "U14": "=IF($J14=\"\",\"Missing consolidated finding; \",\"\")&IF($F14>0,\"Adverse evidence requires review; \",\"\")&IF(AND($F14>0,$K14=\"\"),\"Adverse finding lacks risk implication; \",\"\")&IF($I14>0,\"Incomplete questions remain; \",\"\")&IF($N14=\"\",\"Criterion Risk Profile missing; \",\"\")&IF(AND($N14<>\"\",$O14=\"\"),\"Risk Rationale required; \",\"\")&IF($L14=\"\",\"\",IF(ISNUMBER(SEARCH(\",\",$L14)),\"Manually verify comma-separated Evidence IDs; \",IF(COUNTIF('Evidence Register'!$A$6:$A$1000,$L14)=1,\"\",\"Invalid Evidence ID; \")))&IF($Q14=\"\",\"\",IF(ISNUMBER(SEARCH(\",\",$Q14)),\"Manually verify comma-separated Requirement IDs; \",IF(COUNTIF('Onboarding Evidence Requirement'!$A$6:$A$1000,$Q14)=1,\"\",\"Invalid Requirement ID; \")))",
+      "B30": "='Assessment Metadata'!$C$17",
+      "B31": "='Assessment Metadata'!$C$20",
+      "B32": "='Assessment Metadata'!$C$21",
+      "A36": "=IF(COUNTBLANK($N$14:$N$21)>0,\"Criterion Risk Profile missing; \",\"\")&IF(COUNTBLANK($O$14:$O$21)>0,\"Risk Rationale missing; \",\"\")&IF(COUNTIF($U$14:$U$21,\"?*\")>0,\"Criterion control warnings remain; \",\"\")&IF($B$25=\"\",\"Assessment Summary missing; \",\"\")&IF(AND(COUNTIF($N$14:$N$21,\"High observed risk\")+COUNTIF($N$14:$N$21,\"Critical observed risk\")>0,$B$26=\"\"),\"Material Risk Areas missing; \",\"\")&IF(AND(COUNTIF($N$14:$N$21,\"Indeterminate\")>0,$B$27=\"\"),\"Material Evidence Limitations missing; \",\"\")&IF($B$30=\"\",\"Assessment Owner missing; \",\"\")&IF($B$31=\"\",\"Assessment Completion Date missing; \",\"\")&IF($B$32=\"\",\"Reassessment Date missing; \",IF($B$32<TODAY(),\"EXPIRED - reassessment required; \",\"\"))&IF($B$33=\"\",\"Reassessment Triggers missing; \",\"\")"
+    },
+    "Known Adverse Events": {
+      "T6": "=IF($I6=\"\",\"Not required\",IF(ISNUMBER(SEARCH(\",\",$I6)),\"Manual check required\",IF(COUNTIF('Evidence Register'!$A$6:$A$1000,$I6)=1,\"OK\",\"Invalid Evidence ID\")))"
+    },
+    "Reusable Research Prompt": {
+      "B7": "=IF(OR('Assessment Metadata'!C5=\"\",'Assessment Metadata'!C6=\"\",'Assessment Metadata'!C7=\"\",'Assessment Metadata'!C9=\"\",'Assessment Metadata'!C11=\"\",'Assessment Metadata'!C26=\"\"),\"STOP - complete Assessment ID, Official Model Name, Model Version / Snapshot / Family, Developer, Assessment Jurisdiction and Route-Specific Assessment? in Assessment Metadata before running this prompt.\"&CHAR(10)&CHAR(10),\"\")&_xlfn.TEXTJOIN(CHAR(10),TRUE,\"Assessment object (read live from Assessment Metadata - do not alter, substitute or broaden):\",\"Assessment ID: \"&IF('Assessment Metadata'!C5=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C5),TEXT('Assessment Metadata'!C5,\"dd-mmm-yyyy\"),'Assessment Metadata'!C5)),\"Official Model Name: \"&IF('Assessment Metadata'!C6=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C6),TEXT('Assessment Metadata'!C6,\"dd-mmm-yyyy\"),'Assessment Metadata'!C6)),\"Model Version / Snapshot / Family: \"&IF('Assessment Metadata'!C7=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C7),TEXT('Assessment Metadata'!C7,\"dd-mmm-yyyy\"),'Assessment Metadata'!C7)),\"Model Release Date: \"&IF('Assessment Metadata'!C8=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C8),TEXT('Assessment Metadata'!C8,\"dd-mmm-yyyy\"),'Assessment Metadata'!C8)),\"Developer: \"&IF('Assessment Metadata'!C9=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C9),TEXT('Assessment Metadata'!C9,\"dd-mmm-yyyy\"),'Assessment Metadata'!C9)),\"Model Availability Type: \"&IF('Assessment Metadata'!C10=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C10),TEXT('Assessment Metadata'!C10,\"dd-mmm-yyyy\"),'Assessment Metadata'!C10)),\"Assessment Jurisdiction: \"&IF('Assessment Metadata'!C11=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C11),TEXT('Assessment Metadata'!C11,\"dd-mmm-yyyy\"),'Assessment Metadata'!C11)),\"Route-Specific Assessment?: \"&IF('Assessment Metadata'!C26=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C26),TEXT('Assessment Metadata'!C26,\"dd-mmm-yyyy\"),'Assessment Metadata'!C26)),\"Assessment Level: \"&IF('Assessment Metadata'!C23=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C23),TEXT('Assessment Metadata'!C23,\"dd-mmm-yyyy\"),'Assessment Metadata'!C23)),IF('Assessment Metadata'!C26=\"Yes\",_xlfn.TEXTJOIN(CHAR(10),TRUE,\"Delivery Route: \"&IF('Assessment Metadata'!C27=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C27),TEXT('Assessment Metadata'!C27,\"dd-mmm-yyyy\"),'Assessment Metadata'!C27)),\"Service Provider / Distributor: \"&IF('Assessment Metadata'!C28=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C28),TEXT('Assessment Metadata'!C28,\"dd-mmm-yyyy\"),'Assessment Metadata'!C28)),\"Service Name: \"&IF('Assessment Metadata'!C29=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C29),TEXT('Assessment Metadata'!C29,\"dd-mmm-yyyy\"),'Assessment Metadata'!C29)),\"Public Service Tier: \"&IF('Assessment Metadata'!C30=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C30),TEXT('Assessment Metadata'!C30,\"dd-mmm-yyyy\"),'Assessment Metadata'!C30)),\"Public Configuration Options: \"&IF('Assessment Metadata'!C31=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C31),TEXT('Assessment Metadata'!C31,\"dd-mmm-yyyy\"),'Assessment Metadata'!C31)),\"Route-Specific Scope Limitation: \"&IF('Assessment Metadata'!C32=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C32),TEXT('Assessment Metadata'!C32,\"dd-mmm-yyyy\"),'Assessment Metadata'!C32))),_xlfn._LONGTEXT(\"Route scope: Route-Specific Assessment? = No. Research the model only. Do NOT expand scope into any specific API, cloud service or marketplace, consumer application, service tier or other distribution route merely because information about it is available\",\".\")))",
+      "B10": "ARRAYFORMULA:=\"C1 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C1-\"))",
+      "B11": "ARRAYFORMULA:=\"C2 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C2-\"))",
+      "B12": "ARRAYFORMULA:=\"C3 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C3-\"))",
+      "B13": "ARRAYFORMULA:=\"C4 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C4-\"))",
+      "B14": "ARRAYFORMULA:=\"C5 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C5-\"))",
+      "B15": "ARRAYFORMULA:=\"C6 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C6-\"))",
+      "B16": "ARRAYFORMULA:=\"C7 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C7-\"))",
+      "B17": "ARRAYFORMULA:=\"C8 questions (live from tblPublicEvidenceAssessment):\"&CHAR(10)&_xlfn.TEXTJOIN(CHAR(10),TRUE,_xlfn._xlws.FILTER(tblPublicEvidenceAssessment[Question ID]&\" - \"&tblPublicEvidenceAssessment[Public-evidence question],LEFT(tblPublicEvidenceAssessment[Question ID],3)=\"C8-\"))"
+    },
+    "Copilot in Excel Prompt": {
+      "B8": "=\"Metadata pre-check: \"&IF(_xlfn.TEXTJOIN(\", \",TRUE,IF('Assessment Metadata'!C5=\"\",\"Assessment ID\",\"\"),IF('Assessment Metadata'!C6=\"\",\"Official Model Name\",\"\"),IF('Assessment Metadata'!C7=\"\",\"Model Version / Snapshot / Family\",\"\"),IF('Assessment Metadata'!C8=\"\",\"Model Release Date\",\"\"),IF('Assessment Metadata'!C9=\"\",\"Developer\",\"\"),IF('Assessment Metadata'!C10=\"\",\"Model Availability Type\",\"\"),IF('Assessment Metadata'!C11=\"\",\"Assessment Jurisdiction\",\"\"),IF('Assessment Metadata'!C26=\"\",\"Route-Specific Assessment?\",\"\"),IF('Assessment Metadata'!C17=\"\",\"Lead Assessor\",\"\"),IF('Assessment Metadata'!C19=\"\",\"Assessment Start Date\",\"\"))=\"\",\"all required inputs are present.\",\"STOP - complete these Assessment Metadata fields first, then re-run: \"&_xlfn.TEXTJOIN(\", \",TRUE,IF('Assessment Metadata'!C5=\"\",\"Assessment ID\",\"\"),IF('Assessment Metadata'!C6=\"\",\"Official Model Name\",\"\"),IF('Assessment Metadata'!C7=\"\",\"Model Version / Snapshot / Family\",\"\"),IF('Assessment Metadata'!C8=\"\",\"Model Release Date\",\"\"),IF('Assessment Metadata'!C9=\"\",\"Developer\",\"\"),IF('Assessment Metadata'!C10=\"\",\"Model Availability Type\",\"\"),IF('Assessment Metadata'!C11=\"\",\"Assessment Jurisdiction\",\"\"),IF('Assessment Metadata'!C26=\"\",\"Route-Specific Assessment?\",\"\"),IF('Assessment Metadata'!C17=\"\",\"Lead Assessor\",\"\"),IF('Assessment Metadata'!C19=\"\",\"Assessment Start Date\",\"\")))&CHAR(10)&\"Read the values below live from the Assessment Metadata sheet and confirm them without changing them:\"&CHAR(10)&\"- Assessment ID: \"&IF('Assessment Metadata'!C5=\"\",\"[not entered]\",'Assessment Metadata'!C5)&CHAR(10)&\"- Model: \"&IF('Assessment Metadata'!C6=\"\",\"[not entered]\",'Assessment Metadata'!C6)&CHAR(10)&\"- Model identifier / version: \"&IF('Assessment Metadata'!C7=\"\",\"[not entered]\",'Assessment Metadata'!C7)&CHAR(10)&\"- Developer: \"&IF('Assessment Metadata'!C9=\"\",\"[not entered]\",'Assessment Metadata'!C9)&CHAR(10)&\"- Release date: \"&IF('Assessment Metadata'!C8=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C8),TEXT('Assessment Metadata'!C8,\"dd/mm/yyyy\"),'Assessment Metadata'!C8))&CHAR(10)&\"- Availability type: \"&IF('Assessment Metadata'!C10=\"\",\"[not entered]\",'Assessment Metadata'!C10)&CHAR(10)&\"- Assessment Jurisdiction: \"&IF('Assessment Metadata'!C11=\"\",\"[not entered]\",'Assessment Metadata'!C11)&CHAR(10)&\"- Route-Specific Assessment?: \"&IF('Assessment Metadata'!C26=\"\",\"[not entered]\",'Assessment Metadata'!C26)&CHAR(10)&\"- Assessment level: \"&IF('Assessment Metadata'!C23=\"\",\"[not entered]\",'Assessment Metadata'!C23)&CHAR(10)&IF('Assessment Metadata'!C26=\"Yes\",\"This is a route-specific assessment. Confirm and use the route fields already entered: Delivery Route = \"&IF('Assessment Metadata'!C27=\"\",\"[not entered]\",'Assessment Metadata'!C27)&\"; Service Provider / Distributor = \"&IF('Assessment Metadata'!C28=\"\",\"[not entered]\",'Assessment Metadata'!C28)&\"; Service Name = \"&IF('Assessment Metadata'!C29=\"\",\"[not entered]\",'Assessment Metadata'!C29)&\"; Public Service Tier = \"&IF('Assessment Metadata'!C30=\"\",\"[not entered]\",'Assessment Metadata'!C30)&\"; Publicly Documented Configuration Options = \"&IF('Assessment Metadata'!C31=\"\",\"[not entered]\",'Assessment Metadata'!C31)&\"; Route-Specific Scope / Limitation = \"&IF('Assessment Metadata'!C32=\"\",\"[not entered]\",'Assessment Metadata'!C32)&\". Apply route-specific evidence only to this route.\",\"This is a model-level assessment. Leave route fields blank and mark route-only questions Not applicable using the approved workbook value.\")",
+      "B9": "=\"Already entered by the user in Assessment Metadata (read, do not overwrite): Lead Assessor = \"&IF('Assessment Metadata'!C17=\"\",\"[not entered]\",'Assessment Metadata'!C17)&\"; Assessment Start Date = \"&IF('Assessment Metadata'!C19=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C19),TEXT('Assessment Metadata'!C19,\"dd/mm/yyyy\"),'Assessment Metadata'!C19))&\".\"&CHAR(10)&\"Human-review fields (leave exactly as found; if blank, leave blank): Reviewers = \"&IF('Assessment Metadata'!C18=\"\",\"[not entered]\",'Assessment Metadata'!C18)&\"; Assessment Completion Date = \"&IF('Assessment Metadata'!C20=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C20),TEXT('Assessment Metadata'!C20,\"dd/mm/yyyy\"),'Assessment Metadata'!C20))&\".\"&CHAR(10)&\"Administrative fields: Target Reassessment Date = \"&IF('Assessment Metadata'!C21=\"\",\"[not entered]\",IF(ISNUMBER('Assessment Metadata'!C21),TEXT('Assessment Metadata'!C21,\"dd/mm/yyyy\"),'Assessment Metadata'!C21))&\"; Assessment Status = \"&IF('Assessment Metadata'!C22=\"\",\"[not entered]\",'Assessment Metadata'!C22)&\". Do not infer these. If either is blank, leave it blank, record it as an open administrative item and continue with the assessment.\"&CHAR(10)&\"Do not retype or alter any Assessment Metadata input.\"",
+      "B13": "=\"Evidence must apply specifically to \"&IF('Assessment Metadata'!C6=\"\",\"[not entered]\",'Assessment Metadata'!C6)&\" (\"&IF('Assessment Metadata'!C7=\"\",\"[not entered]\",'Assessment Metadata'!C7)&\"), developed by \"&IF('Assessment Metadata'!C9=\"\",\"[not entered]\",'Assessment Metadata'!C9)&\", assessed for jurisdiction \"&IF('Assessment Metadata'!C11=\"\",\"[not entered]\",'Assessment Metadata'!C11)&\". Do not substitute evidence about predecessor or sibling models, other \"&IF('Assessment Metadata'!C9=\"\",\"[not entered]\",'Assessment Metadata'!C9)&\" products, consumer apps, other APIs or services, or third-party and cloud-marketplace offerings unless the source explicitly states that it applies to this exact model/version\"&IF('Assessment Metadata'!C26=\"Yes\",\" and to the assessed route (\"&IF('Assessment Metadata'!C27=\"\",\"[not entered]\",'Assessment Metadata'!C27)&\" / \"&IF('Assessment Metadata'!C29=\"\",\"[not entered]\",'Assessment Metadata'!C29)&\")\",\"\")&\".\"&CHAR(10)&\"Distinguish clearly between: a complete source directly opened and inspected; retrieved page text or an indexed extract; a search-result snippet; secondary reporting; an unresolved claim.\"&CHAR(10)&\"If the complete source cannot be opened, record the limitation. Do not describe it as directly inspected.\"&CHAR(10)&\"A failed or empty search means only not located through the searches performed. It does not prove that something is absent or does not exist.\"&CHAR(10)&\"Where model-specific evidence is inadequate, use the workbook's approved value corresponding to Not publicly disclosed, Insufficient public basis or Indeterminate. Do not fill the gap using related products or predecessor models.\""
+    }
+  }
+}

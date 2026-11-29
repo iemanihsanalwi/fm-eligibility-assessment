@@ -1,0 +1,46 @@
+/**
+ * 04b_StampPublicationRecord.osts
+ * Stage 4 (Power Automate Flow 4A, immediately after creating List 2 item and before PDF export):
+ * Stamps published status, sync state, and List 2 Catalogue Item ID into Assessment Metadata.
+ */
+
+interface StampResult {
+  ok: boolean;
+  workflowStatus: string;
+  catalogueSyncStatus: string;
+  publishedCatalogueItemId: number;
+}
+
+function main(
+  workbook: ExcelScript.Workbook,
+  publishedCatalogueItemId: number,
+  syncStatus: string
+): StampResult {
+  const wsMeta = workbook.getWorksheet("Assessment Metadata");
+  if (!wsMeta) {
+    return {
+      ok: false,
+      workflowStatus: "",
+      catalogueSyncStatus: "",
+      publishedCatalogueItemId: 0,
+    };
+  }
+
+  wsMeta.getRange("C50").setValue("10 - Published");
+  wsMeta.getRange("C54").setValue(syncStatus && syncStatus.trim() !== "" ? syncStatus : "Synced to FM_Published_Catalogue");
+  wsMeta.getRange("C55").setValue(publishedCatalogueItemId);
+
+  const curStatus = String(wsMeta.getRange("C22").getValue() ?? "").trim();
+  if (curStatus !== "Completed") {
+    wsMeta.getRange("C22").setValue("Completed");
+  }
+
+  workbook.getApplication().calculate(ExcelScript.CalculationType.full);
+
+  return {
+    ok: true,
+    workflowStatus: "10 - Published",
+    catalogueSyncStatus: String(wsMeta.getRange("C54").getValue() ?? ""),
+    publishedCatalogueItemId,
+  };
+}

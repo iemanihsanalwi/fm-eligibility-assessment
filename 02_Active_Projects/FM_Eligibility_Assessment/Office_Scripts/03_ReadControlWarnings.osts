@@ -1,0 +1,209 @@
+/**
+ * 03_ReadControlWarnings.osts
+ * Stage 2 QA Gate (Power Automate Flow 3):
+ * Forces full calculation, validates split comma-separated Evidence IDs and Onboarding IDs,
+ * separates Stage 2 Hard Blockers from expected Pre-Review Advisories, and writes status to Assessment Metadata!C52.
+ */
+
+interface WarningItem {
+  sheet: string;
+  rowId: string;
+  message: string;
+}
+
+interface ControlWarningsResult {
+  passStage2Gate: boolean;
+  totalQuestions: number;
+  hardBlockerCount: number;
+  advisoryCount: number;
+  hardBlockers: WarningItem[];
+  preReviewAdvisories: WarningItem[];
+  summaryStatusText: string;
+}
+
+function splitTokens(raw: string): string[] {
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+}
+
+function main(workbook: ExcelScript.Workbook): ControlWarningsResult {
+  workbook.getApplication().calculate(ExcelScript.CalculationType.full);
+
+  const wsMeta = workbook.getWorksheet("Assessment Metadata");
+  const wsPea = workbook.getWorksheet("Public-Evidence Assessment");
+  const wsCs = workbook.getWorksheet("Criterion Summary");
+  const wsKae = workbook.getWorksheet("Known Adverse Events");
+  const tblEv = workbook.getTable("tblEvidenceRegister");
+  const tblOnb = workbook.getTable("tblOnboardingRequirements");
+
+  const hardBlockers: WarningItem[] = [];
+  const preReviewAdvisories: WarningItem[] = [];
+
+  // Build valid Evidence ID and Onboarding Requirement ID sets
+  const validEvIds = new Set<string>();
+  for (const row of tblEv.getRangeBetweenHeaderAndTotal().getColumn(0).getValues()) {
+    const id = String(row[0] ?? "").trim();
+    if (id) validEvIds.add(id);
+  }
+  const validOnbIds = new Set<string>();
+  for (const row of tblOnb.getRangeBetweenHeaderAndTotal().getColumn(0).getValues()) {
+    const id = String(row[0] ?? "").trim();
+    if (id) validOnbIds.add(id);
+  }
+
+  // 1. Metadata controls (C43:C45)
+  const c43 = String(wsMeta.getRange("C43").getValue() ?? "").trim();
+  const c44 = String(wsMeta.getRange("C44").getValue() ?? "").trim();
+  const c45 = String(wsMeta.getRange("C45").getValue() ?? "").trim();
+  if (c43 && c43 !== "OK") {
+    hardBlockers.push({ sheet: "Assessment Metadata", rowId: "C43", message: c43 });
+  }
+  if (c45 && c45 !== "OK" && c45 !== "Not applicable") {
+    hardBlockers.push({ sheet: "Assessment Metadata", rowId: "C45", message: c45 });
+  }
+  if (c44 && c44 !== "Current") {
+    preReviewAdvisories.push({ sheet: "Assessment Metadata", rowId: "C44", message: c44 });
+  }
+
+  // 2. Public-Evidence Assessment (rows 6..41)
+  const peaVals = wsPea.getRange("C6:Y41").getValues(); // col C=0 .. Y=22
+  let totalQuestions = 0;
+  for (let i = 0; i < peaVals.length; i++) {
+    const qid = String(peaVals[i][0] ?? "").trim();
+    if (!qid) continue;
+    totalQuestions++;
+
+    const evIdsRaw = String(peaVals[i][9] ?? "").trim();   // L
+    const outcome = String(peaVals[i][11] ?? "").trim();   // N
+    const onbIdsRaw = String(peaVals[i][14] ?? "").trim(); // Q
+    const revStatus = String(peaVals[i][17] ?? "").trim(); // T
+    const warnRaw = String(peaVals[i][22] ?? "").trim();   // Y
+
+    for (const tok of splitTokens(evIdsRaw)) {
+      if (!validEvIds.has(tok)) {
+        hardBlockers.push({ sheet: "Public-Evidence Assessment", rowId: qid, message: `Invalid Evidence ID '${tok}'` });
+      }
+    }
+    for (const tok of splitTokens(onbIdsRaw)) {
+      if (!validOnbIds.has(tok)) {
+        hardBlockers.push({ sheet: "Public-Evidence Assessment", rowId: qid, message: `Invalid Onboarding ID '${tok}'` });
+      }
+    }
+
+    if (outcome === "Not assessed") {
+      hardBlockers.push({ sheet: "Public-Evidence Assessment", rowId: qid, message: "Question outcome is Not assessed." });
+    }
+
+    if (warnRaw) {
+      const parts = warnRaw.split(";").map((p) => p.trim()).filter((p) => p.length > 0);
+      for (const part of parts) {
+        if (part.startsWith("Manually verify comma-separated")) {
+          // Already verified token-by-token above
+          continue;
+        }
+        if (part === "Incomplete review" && outcome !== "Not assessed" && revStatus === "Not reviewed") {
+          preReviewAdvisories.push({ sheet: "Public-Evidence Assessment", rowId: qid, message: part });
+        } else {
+          hardBlockers.push({ sheet: "Public-Evidence Assessment", rowId: qid, message: part });
+        }
+      }
+    }
+  }
+
+  if (totalQuestions !== 36) {
+    hardBlockers.push({ sheet: "Public-Evidence Assessment", rowId: "COUNT", message: `Expected 36 questions, found ${totalQuestions}` });
+  }
+
+  // 3. Known Adverse Events (split Source IDs in Col I)
+  const kaeRows = workbook.getTable("tblKnownAdverseEvents").getRangeBetweenHeaderAndTotal().getValues();
+  for (let i = 0; i < kaeRows.length; i++) {
+    const eid = String(kaeRows[i][0] ?? "").trim();
+    const srcRaw = String(kaeRows[i][8] ?? "").trim(); // I
+    if (!eid && !srcRaw) continue;
+    for (const tok of splitTokens(srcRaw)) {
+      if (!validEvIds.has(tok)) {
+        hardBlockers.push({ sheet: "Known Adverse Events", rowId: eid || `Row${i + 6}`, message: `Invalid Evidence ID '${tok}'` });
+      }
+    }
+  }
+
+  // 4. Criterion Summary (rows 14..21)
+  const csVals = wsCs.getRange("A14:U21").getValues(); // A=0 .. U=20
+  let csHardWarningFound = false;
+  for (let i = 0; i < csVals.length; i++) {
+    const crit = String(csVals[i][0] ?? "").trim();
+    const evIdsRaw = String(csVals[i][11] ?? "").trim(); // L
+    const profile = String(csVals[i][13] ?? "").trim();  // N
+    const onbRaw = String(csVals[i][16] ?? "").trim();   // Q
+    const warnRaw = String(csVals[i][20] ?? "").trim();  // U
+
+    for (const tok of splitTokens(evIdsRaw)) {
+      if (!validEvIds.has(tok)) {
+        hardBlockers.push({ sheet: "Criterion Summary", rowId: crit, message: `Invalid Evidence ID '${tok}'` });
+        csHardWarningFound = true;
+      }
+    }
+    for (const tok of splitTokens(onbRaw)) {
+      if (!validOnbIds.has(tok)) {
+        hardBlockers.push({ sheet: "Criterion Summary", rowId: crit, message: `Invalid Onboarding ID '${tok}'` });
+        csHardWarningFound = true;
+      }
+    }
+    if (profile === "Assessment incomplete" || profile === "") {
+      hardBlockers.push({ sheet: "Criterion Summary", rowId: crit, message: "Criterion Risk Profile is Assessment incomplete." });
+      csHardWarningFound = true;
+    }
+
+    if (warnRaw) {
+      const parts = warnRaw.split(";").map((p) => p.trim()).filter((p) => p.length > 0);
+      for (const part of parts) {
+        if (part.startsWith("Manually verify comma-separated")) continue;
+        if (part === "Adverse evidence requires review") {
+          preReviewAdvisories.push({ sheet: "Criterion Summary", rowId: crit, message: part });
+        } else {
+          hardBlockers.push({ sheet: "Criterion Summary", rowId: crit, message: part });
+          csHardWarningFound = true;
+        }
+      }
+    }
+  }
+
+  // 5. Summary Control Warnings (A36)
+  const a36 = String(wsCs.getRange("A36").getValue() ?? "").trim();
+  if (a36) {
+    const parts = a36.split(";").map((p) => p.trim()).filter((p) => p.length > 0);
+    for (const part of parts) {
+      if (
+        part === "Assessment Completion Date missing" ||
+        part === "Reassessment Date missing" ||
+        (part === "Criterion control warnings remain" && !csHardWarningFound)
+      ) {
+        preReviewAdvisories.push({ sheet: "Criterion Summary", rowId: "A36", message: part });
+      } else {
+        hardBlockers.push({ sheet: "Criterion Summary", rowId: "A36", message: part });
+      }
+    }
+  }
+
+  const passStage2Gate = hardBlockers.length === 0 && totalQuestions === 36;
+  const summaryStatusText = passStage2Gate
+    ? `PASS (0 blockers; ${preReviewAdvisories.length} pre-review advisories)`
+    : `FAIL (${hardBlockers.length} hard blockers; ${preReviewAdvisories.length} advisories)`;
+
+  wsMeta.getRange("C52").setValue(summaryStatusText);
+  if (passStage2Gate) {
+    wsMeta.getRange("C50").setValue("06 - QA Check");
+  }
+
+  return {
+    passStage2Gate,
+    totalQuestions,
+    hardBlockerCount: hardBlockers.length,
+    advisoryCount: preReviewAdvisories.length,
+    hardBlockers,
+    preReviewAdvisories,
+    summaryStatusText,
+  };
+}

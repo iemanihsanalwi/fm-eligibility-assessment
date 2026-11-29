@@ -1,0 +1,519 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema_criterion_research_output.json",
+  "title": "Foundation Model Public-Evidence Criterion Research Output",
+  "description": "Strict Draft-07 JSON Schema for a single criterion (C1-C8) returned by Copilot Studio (RunCriterionResearch), validated by Power Automate Parse JSON, and deterministically written by 02_PopulateWorkbook.osts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "criterion_code",
+    "evidence_register",
+    "questions",
+    "adverse_events",
+    "criterion_summary"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "criterion_code": {
+      "type": "string",
+      "enum": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]
+    },
+    "research_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "source_cutoff_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "assessor": {
+      "type": "string"
+    },
+    "evidence_register": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "criterion",
+          "question_ids",
+          "source_title",
+          "publisher",
+          "source_type",
+          "url",
+          "publication_date",
+          "accessed_date",
+          "publicly_accessible",
+          "authority_level",
+          "applicable_model_version",
+          "applicable_service_route",
+          "applicable_jurisdiction",
+          "relevant_section",
+          "extract_summary",
+          "evidence_relationship",
+          "reliability_notes",
+          "evidence_confidence",
+          "current",
+          "evidence_status"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^EV-C[1-8]-[0-9]{3}$"
+          },
+          "criterion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question_ids": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "Legal terms or policy",
+              "Model or system card",
+              "Technical report",
+              "API documentation",
+              "Trust centre or certificate",
+              "Status or incident page",
+              "Government or regulator record",
+              "Court record",
+              "Peer-reviewed research",
+              "Independent evaluation",
+              "Security research",
+              "Specialist reporting",
+              "Search log",
+              "Other"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://.+"
+          },
+          "publication_date": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          },
+          "accessed_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          },
+          "sighted_by": {
+            "type": "string"
+          },
+          "publicly_accessible": {
+            "type": "string",
+            "enum": ["Yes", "No"]
+          },
+          "authority_level": {
+            "type": "string",
+            "enum": [
+              "Primary or official",
+              "Independent authoritative",
+              "Credible secondary",
+              "Other"
+            ]
+          },
+          "applicable_model_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "applicable_service_route": {
+            "type": "string"
+          },
+          "applicable_jurisdiction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relevant_section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "extract_summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_relationship": {
+            "type": "string",
+            "enum": ["Supports", "Contradicts", "Mixed", "Context only"]
+          },
+          "reliability_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_confidence": {
+            "type": "string",
+            "enum": ["High", "Moderate", "Low"]
+          },
+          "access_status": {
+            "type": "string",
+            "enum": [
+              "Directly opened and inspected",
+              "Retrieved page text or indexed extract",
+              "Search-result snippet",
+              "Secondary reporting",
+              "Unresolved claim"
+            ]
+          },
+          "archived_ref": {
+            "type": "string"
+          },
+          "current": {
+            "type": "string",
+            "enum": ["Yes", "No", "Unclear"]
+          },
+          "superseded_by": {
+            "type": "string"
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": ["Active", "Superseded", "Rejected", "Pending review"]
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "evidence_availability",
+          "evidence_finding",
+          "evidence_limitation",
+          "adverse_evidence_identified",
+          "risk_implication",
+          "evidence_ids",
+          "evidence_confidence",
+          "question_outcome",
+          "recommended_restriction",
+          "downstream_verification_required",
+          "onboarding_requirement_id"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^C[1-8]-Q0[1-5]$"
+          },
+          "evidence_availability": {
+            "type": "string",
+            "enum": [
+              "Available",
+              "Partially available",
+              "Not publicly disclosed",
+              "Conflicting",
+              "Not applicable"
+            ]
+          },
+          "evidence_finding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_limitation": {
+            "type": "string"
+          },
+          "adverse_evidence_identified": {
+            "type": "string",
+            "enum": ["Yes", "No"]
+          },
+          "risk_implication": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EV-C[1-8]-[0-9]{3}$"
+            }
+          },
+          "evidence_confidence": {
+            "type": "string",
+            "enum": ["High", "Moderate", "Low"]
+          },
+          "question_outcome": {
+            "type": "string",
+            "enum": [
+              "Supported",
+              "Supported with limitation",
+              "Adverse evidence identified",
+              "Insufficient public basis",
+              "Deferred to onboarding",
+              "Not applicable",
+              "Not assessed"
+            ]
+          },
+          "recommended_restriction": {
+            "type": "string",
+            "enum": [
+              "",
+              "Public or synthetic data only",
+              "Non-production use only",
+              "No customer-facing deployment",
+              "No autonomous actions",
+              "No tool execution",
+              "No high-impact decisions",
+              "Human review required",
+              "Approved managed-cloud route only",
+              "Enhanced monitoring",
+              "Other documented restriction"
+            ]
+          },
+          "downstream_verification_required": {
+            "type": "string",
+            "enum": ["Yes", "No"]
+          },
+          "onboarding_requirement_id": {
+            "type": "string",
+            "pattern": "^(|ONB-[0-9]{3}(,\\s*ONB-[0-9]{3})*)$"
+          },
+          "assessor": {
+            "type": "string"
+          },
+          "assessment_date": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          },
+          "finding_significance": {
+            "type": "string",
+            "enum": ["Critical", "Material", "Contextual"]
+          }
+        }
+      }
+    },
+    "adverse_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "provider",
+          "model_or_service",
+          "event_type",
+          "event_title",
+          "event_date",
+          "discovery_date",
+          "description",
+          "public_source_ids",
+          "affected_scope",
+          "confirmed_or_alleged",
+          "provider_response",
+          "remediation_reported",
+          "current_status",
+          "recurrence_relevance",
+          "risk_impact",
+          "recommended_restriction"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "pattern": "^AE-C[1-8]-[0-9]{3}$"
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_or_service": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "Security incident",
+              "Privacy incident",
+              "Regulatory action",
+              "Legal dispute",
+              "IP or training-data dispute",
+              "Service outage",
+              "Model-safety incident",
+              "Misrepresentation or documentation issue",
+              "Sanctions or export restriction",
+              "Other"
+            ]
+          },
+          "event_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_date": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          },
+          "discovery_date": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "public_source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EV-C[1-8]-[0-9]{3}$"
+            }
+          },
+          "affected_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed_or_alleged": {
+            "type": "string",
+            "enum": ["Confirmed", "Credibly reported", "Alleged", "Disputed"]
+          },
+          "provider_response": {
+            "type": "string"
+          },
+          "remediation_reported": {
+            "type": "string",
+            "enum": ["Yes", "No", "Partially", "Unknown"]
+          },
+          "current_status": {
+            "type": "string",
+            "enum": [
+              "Open",
+              "Remediation reported",
+              "Resolved",
+              "Under investigation",
+              "Unknown"
+            ]
+          },
+          "recurrence_relevance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risk_impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommended_restriction": {
+            "type": "string",
+            "enum": [
+              "",
+              "Public or synthetic data only",
+              "Non-production use only",
+              "No customer-facing deployment",
+              "No autonomous actions",
+              "No tool execution",
+              "No high-impact decisions",
+              "Human review required",
+              "Approved managed-cloud route only",
+              "Enhanced monitoring",
+              "Other documented restriction"
+            ]
+          }
+        }
+      }
+    },
+    "criterion_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterion",
+        "consolidated_finding",
+        "risk_implication",
+        "evidence_ids",
+        "evidence_confidence",
+        "criterion_risk_profile",
+        "risk_rationale",
+        "recommended_restrictions",
+        "downstream_requirements",
+        "reassessment_trigger"
+      ],
+      "properties": {
+        "criterion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consolidated_finding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_implication": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^EV-C[1-8]-[0-9]{3}$"
+          }
+        },
+        "evidence_confidence": {
+          "type": "string",
+          "enum": ["High", "Moderate", "Low"]
+        },
+        "criterion_risk_profile": {
+          "type": "string",
+          "enum": [
+            "Low observed risk",
+            "Moderate observed risk",
+            "High observed risk",
+            "Critical observed risk",
+            "Indeterminate",
+            "Assessment incomplete"
+          ]
+        },
+        "risk_rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recommended_restrictions": {
+          "type": "string"
+        },
+        "downstream_requirements": {
+          "type": "string"
+        },
+        "assessment_owner": {
+          "type": "string"
+        },
+        "reassessment_trigger": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "completeness_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_criterion_questions_covered",
+        "all_refs_have_urls",
+        "adverse_outcome_consistent",
+        "required_limitations_present",
+        "open_gaps"
+      ],
+      "properties": {
+        "all_criterion_questions_covered": { "type": "boolean" },
+        "all_refs_have_urls": { "type": "boolean" },
+        "adverse_outcome_consistent": { "type": "boolean" },
+        "required_limitations_present": { "type": "boolean" },
+        "open_gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

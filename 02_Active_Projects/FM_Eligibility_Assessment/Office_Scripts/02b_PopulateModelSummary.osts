@@ -1,0 +1,93 @@
+/**
+ * 02b_PopulateModelSummary.osts
+ * Stage 2 (Power Automate Flow 2, after Loop 2B):
+ * Validates against prohibited terms, writes Model Assessment Summary cells B25:B29 and B33
+ * on Criterion Summary, and verifies B30:B32 formulas remain intact.
+ */
+
+interface ModelSummaryInput {
+  assessment_summary: string;
+  material_risk_areas: string;
+  material_evidence_limitations: string;
+  recommended_restrictions: string;
+  downstream_verification_requirements: string;
+  reassessment_triggers: string;
+}
+
+interface ModelSummaryResult {
+  ok: boolean;
+  cellsWritten: string[];
+  errors: string[];
+}
+
+const PROHIBITED_TERMS: RegExp[] = [
+  /\boverall risk rating\b/i,
+  /\boverall score\b/i,
+  /\baggregate risk\b/i,
+  /\bapproved\b/i,
+  /\bendorsed\b/i,
+  /\bcleared\b/i,
+  /\bwhitelisted\b/i,
+];
+
+function main(workbook: ExcelScript.Workbook, summaryJson: string): ModelSummaryResult {
+  const errors: string[] = [];
+  let payload: ModelSummaryInput;
+  try {
+    payload = JSON.parse(summaryJson) as ModelSummaryInput;
+  } catch (e) {
+    return { ok: false, cellsWritten: [], errors: [`Invalid summaryJson: ${String(e)}`] };
+  }
+
+  const wsCs = workbook.getWorksheet("Criterion Summary");
+  if (!wsCs) {
+    return { ok: false, cellsWritten: [], errors: ["Worksheet 'Criterion Summary' not found."] };
+  }
+
+  const fieldTargets: Array<[string, string]> = [
+    ["B25", payload.assessment_summary ?? ""],
+    ["B26", payload.material_risk_areas ?? ""],
+    ["B27", payload.material_evidence_limitations ?? ""],
+    ["B28", payload.recommended_restrictions ?? ""],
+    ["B29", payload.downstream_verification_requirements ?? ""],
+    ["B33", payload.reassessment_triggers ?? ""],
+  ];
+
+  // 1. Check prohibited terms across all 6 fields before writing
+  for (const [addr, text] of fieldTargets) {
+    for (const rx of PROHIBITED_TERMS) {
+      if (rx.test(text)) {
+        errors.push(`Prohibited term matched in ${addr}: ${rx.source}`);
+      }
+    }
+  }
+  if (errors.length > 0) {
+    return { ok: false, cellsWritten: [], errors };
+  }
+
+  // 2. Verify B30:B32 formulas remain intact
+  for (const formulaAddr of ["B30", "B31", "B32"]) {
+    const f = wsCs.getRange(formulaAddr).getFormula();
+    if (!f || !f.startsWith("=")) {
+      errors.push(`Expected formula missing at Criterion Summary!${formulaAddr}`);
+    }
+  }
+  if (errors.length > 0) {
+    return { ok: false, cellsWritten: [], errors };
+  }
+
+  // 3. Write ONLY B25:B29 and B33
+  const cellsWritten: string[] = [];
+  for (const [addr, text] of fieldTargets) {
+    wsCs.getRange(addr).setValue(text);
+    cellsWritten.push(`Criterion Summary!${addr}`);
+  }
+
+  workbook.getApplication().calculate(ExcelScript.CalculationType.full);
+
+  return {
+    ok: true,
+    cellsWritten,
+    errors: [],
+  };
+}

@@ -1,0 +1,127 @@
+/**
+ * 01_PopulateMetadata.osts
+ * Stage 0 (Power Automate Flow 1): Writes intake metadata into Assessment Metadata.
+ * Never overwrites human-review fields (C18, C20, C21) or formula cells (C23, B37, C43:C45).
+ */
+
+interface MetadataInput {
+  AssessmentID?: string;
+  OfficialModelName?: string;
+  ModelVersionSnapshot?: string;
+  ModelReleaseDate?: string | null;
+  Developer?: string;
+  ModelAvailabilityType?: string;
+  AssessmentJurisdiction?: string;
+  LeadAssessor?: string;
+  AssessmentStartDate?: string | null;
+  AssessmentStatus?: string;
+  RouteSpecificAssessment?: string;
+  DeliveryRoute?: string;
+  ServiceProviderDistributor?: string;
+  ServiceName?: string;
+  PublicServiceTier?: string;
+  PublicConfigOptions?: string;
+  RouteSpecificLimitation?: string;
+  SharePointIntakeItemID?: string | number;
+  WorkflowStatus?: string;
+}
+
+interface PopulateMetadataResult {
+  ok: boolean;
+  completenessCheck: string;
+  routeCheck: string;
+  errors: string[];
+}
+
+function isoToExcelSerial(isoDate: string | null | undefined): number | null {
+  if (!isoDate) return null;
+  const s = isoDate.trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (!m) return null;
+  const year = parseInt(m[1], 10);
+  const month = parseInt(m[2], 10);
+  const day = parseInt(m[3], 10);
+  const utcMs = Date.UTC(year, month - 1, day);
+  const excelEpochMs = Date.UTC(1899, 11, 30);
+  return Math.round((utcMs - excelEpochMs) / 86400000);
+}
+
+function writeDateCell(ws: ExcelScript.Worksheet, addr: string, isoVal: string | null | undefined, errors: string[]): void {
+  const cell = ws.getRange(addr);
+  if (!isoVal || isoVal.trim() === "") {
+    cell.setValue("");
+    return;
+  }
+  const serial = isoToExcelSerial(isoVal);
+  if (serial === null) {
+    errors.push(`Invalid ISO date for ${addr}: ${isoVal}`);
+    return;
+  }
+  cell.setValue(serial);
+  cell.setNumberFormat("dd-mmm-yyyy");
+}
+
+function main(workbook: ExcelScript.Workbook, metadataJson: string): PopulateMetadataResult {
+  const errors: string[] = [];
+  let payload: MetadataInput;
+  try {
+    payload = JSON.parse(metadataJson) as MetadataInput;
+  } catch (e) {
+    return {
+      ok: false,
+      completenessCheck: "ERROR",
+      routeCheck: "ERROR",
+      errors: [`Invalid metadataJson: ${String(e)}`],
+    };
+  }
+
+  const ws = workbook.getWorksheet("Assessment Metadata");
+  if (!ws) {
+    return { ok: false, completenessCheck: "ERROR", routeCheck: "ERROR", errors: ["Worksheet 'Assessment Metadata' not found."] };
+  }
+
+  // Core Identity & Assessment Definition (C5:C11, C17, C19, C22, C26)
+  if (payload.AssessmentID !== undefined) ws.getRange("C5").setValue(payload.AssessmentID);
+  if (payload.OfficialModelName !== undefined) ws.getRange("C6").setValue(payload.OfficialModelName);
+  if (payload.ModelVersionSnapshot !== undefined) ws.getRange("C7").setValue(payload.ModelVersionSnapshot);
+  writeDateCell(ws, "C8", payload.ModelReleaseDate, errors);
+  if (payload.Developer !== undefined) ws.getRange("C9").setValue(payload.Developer);
+  if (payload.ModelAvailabilityType !== undefined) ws.getRange("C10").setValue(payload.ModelAvailabilityType);
+  if (payload.AssessmentJurisdiction !== undefined) ws.getRange("C11").setValue(payload.AssessmentJurisdiction);
+
+  if (payload.LeadAssessor !== undefined) ws.getRange("C17").setValue(payload.LeadAssessor);
+  writeDateCell(ws, "C19", payload.AssessmentStartDate, errors);
+  ws.getRange("C22").setValue(payload.AssessmentStatus && payload.AssessmentStatus.trim() !== "" ? payload.AssessmentStatus : "In Progress");
+
+  const routeFlag = payload.RouteSpecificAssessment === "Yes" ? "Yes" : "No";
+  ws.getRange("C26").setValue(routeFlag);
+
+  if (routeFlag === "Yes") {
+    ws.getRange("C27").setValue(payload.DeliveryRoute ?? "");
+    ws.getRange("C28").setValue(payload.ServiceProviderDistributor ?? "");
+    ws.getRange("C29").setValue(payload.ServiceName ?? "");
+    ws.getRange("C30").setValue(payload.PublicServiceTier ?? "");
+    ws.getRange("C31").setValue(payload.PublicConfigOptions ?? "");
+    ws.getRange("C32").setValue(payload.RouteSpecificLimitation ?? "");
+  } else {
+    ws.getRange("C27:C32").clear(ExcelScript.ClearApplyTo.contents);
+  }
+
+  // Section D Orchestration Tracking (C49, C50)
+  if (payload.SharePointIntakeItemID !== undefined) {
+    ws.getRange("C49").setValue(String(payload.SharePointIntakeItemID));
+  }
+  ws.getRange("C50").setValue(payload.WorkflowStatus && payload.WorkflowStatus.trim() !== "" ? payload.WorkflowStatus : "01 - Submitted");
+
+  workbook.getApplication().calculate(ExcelScript.CalculationType.full);
+
+  const completenessCheck = String(ws.getRange("C43").getValue() ?? "");
+  const routeCheck = String(ws.getRange("C45").getValue() ?? "");
+
+  return {
+    ok: errors.length === 0 && completenessCheck === "OK",
+    completenessCheck,
+    routeCheck,
+    errors,
+  };
+}

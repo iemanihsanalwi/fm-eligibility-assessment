@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "schema_model_summary_output.json",
+  "title": "Foundation Model Public-Evidence Model Assessment Summary Output",
+  "description": "Strict Draft-07 JSON Schema for the post-C8 synthesis emitted by Copilot Studio (SynthesizeModelSummary) and written by 02b_PopulateModelSummary.osts. Prohibits overall model risk scores or approval claims.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_summary",
+    "material_risk_areas",
+    "material_evidence_limitations",
+    "recommended_restrictions",
+    "downstream_verification_requirements",
+    "reassessment_triggers"
+  ],
+  "properties": {
+    "assessment_summary": {
+      "type": "string",
+      "minLength": 20,
+      "not": {
+        "pattern": "\\b([Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Rr][Ii][Ss][Kk]\\s+[Rr][Aa][Tt][Ii][Nn][Gg]|[Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Ss][Cc][Oo][Rr][Ee]|[Aa][Gg][Gg][Rr][Ee][Gg][Aa][Tt][Ee]\\s+[Rr][Ii][Ss][Kk]|[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]|[Ee][Nn][Dd][Oo][Rr][Ss][Ee][Dd]|[Cc][Ll][Ee][Aa][Rr][Ee][Dd]|[Ww][Hh][Ii][Tt][Ee][Ll][Ii][Ss][Tt][Ee][Dd])\\b"
+      },
+      "description": "Synthesised narrative across the 8 separate criterion profiles without assigning any overall risk rating or approval."
+    },
+    "material_risk_areas": {
+      "type": "string",
+      "minLength": 10,
+      "not": {
+        "pattern": "\\b([Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Rr][Ii][Ss][Kk]\\s+[Rr][Aa][Tt][Ii][Nn][Gg]|[Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Ss][Cc][Oo][Rr][Ee]|[Aa][Gg][Gg][Rr][Ee][Gg][Aa][Tt][Ee]\\s+[Rr][Ii][Ss][Kk]|[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]|[Ee][Nn][Dd][Oo][Rr][Ss][Ee][Dd]|[Cc][Ll][Ee][Aa][Rr][Ee][Dd]|[Ww][Hh][Ii][Tt][Ee][Ll][Ii][Ss][Tt][Ee][Dd])\\b"
+      }
+    },
+    "material_evidence_limitations": {
+      "type": "string",
+      "minLength": 10,
+      "not": {
+        "pattern": "\\b([Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Rr][Ii][Ss][Kk]\\s+[Rr][Aa][Tt][Ii][Nn][Gg]|[Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Ss][Cc][Oo][Rr][Ee]|[Aa][Gg][Gg][Rr][Ee][Gg][Aa][Tt][Ee]\\s+[Rr][Ii][Ss][Kk]|[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]|[Ee][Nn][Dd][Oo][Rr][Ss][Ee][Dd]|[Cc][Ll][Ee][Aa][Rr][Ee][Dd]|[Ww][Hh][Ii][Tt][Ee][Ll][Ii][Ss][Tt][Ee][Dd])\\b"
+      }
+    },
+    "recommended_restrictions": {
+      "type": "string",
+      "minLength": 5,
+      "not": {
+        "pattern": "\\b([Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Rr][Ii][Ss][Kk]\\s+[Rr][Aa][Tt][Ii][Nn][Gg]|[Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Ss][Cc][Oo][Rr][Ee]|[Aa][Gg][Gg][Rr][Ee][Gg][Aa][Tt][Ee]\\s+[Rr][Ii][Ss][Kk]|[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]|[Ee][Nn][Dd][Oo][Rr][Ss][Ee][Dd]|[Cc][Ll][Ee][Aa][Rr][Ee][Dd]|[Ww][Hh][Ii][Tt][Ee][Ll][Ii][Ss][Tt][Ee][Dd])\\b"
+      }
+    },
+    "downstream_verification_requirements": {
+      "type": "string",
+      "minLength": 5,
+      "not": {
+        "pattern": "\\b([Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Rr][Ii][Ss][Kk]\\s+[Rr][Aa][Tt][Ii][Nn][Gg]|[Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Ss][Cc][Oo][Rr][Ee]|[Aa][Gg][Gg][Rr][Ee][Gg][Aa][Tt][Ee]\\s+[Rr][Ii][Ss][Kk]|[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]|[Ee][Nn][Dd][Oo][Rr][Ss][Ee][Dd]|[Cc][Ll][Ee][Aa][Rr][Ee][Dd]|[Ww][Hh][Ii][Tt][Ee][Ll][Ii][Ss][Tt][Ee][Dd])\\b"
+      }
+    },
+    "reassessment_triggers": {
+      "type": "string",
+      "minLength": 10,
+      "not": {
+        "pattern": "\\b([Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Rr][Ii][Ss][Kk]\\s+[Rr][Aa][Tt][Ii][Nn][Gg]|[Oo][Vv][Ee][Rr][Aa][Ll][Ll]\\s+[Ss][Cc][Oo][Rr][Ee]|[Aa][Gg][Gg][Rr][Ee][Gg][Aa][Tt][Ee]\\s+[Rr][Ii][Ss][Kk]|[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]|[Ee][Nn][Dd][Oo][Rr][Ss][Ee][Dd]|[Cc][Ll][Ee][Aa][Rr][Ee][Dd]|[Ww][Hh][Ii][Tt][Ee][Ll][Ii][Ss][Tt][Ee][Dd])\\b"
+      }
+    }
+  }
+}

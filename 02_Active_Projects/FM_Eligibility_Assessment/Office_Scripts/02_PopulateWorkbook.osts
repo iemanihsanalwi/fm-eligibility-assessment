@@ -1,0 +1,451 @@
+/**
+ * 02_PopulateWorkbook.osts
+ * Stage 2 (Power Automate Flow 2 - Loop 2B, sequential concurrency = 1):
+ * Idempotently writes validated criterion JSON into tblEvidenceRegister, tblPublicEvidenceAssessment,
+ * tblKnownAdverseEvents, and tblCriterionSummary. Never touches formula columns or human-review columns.
+ */
+
+interface EvidenceItem {
+  evidence_id: string;
+  criterion: string;
+  question_ids: string;
+  source_title: string;
+  publisher: string;
+  source_type: string;
+  url: string;
+  publication_date: string | null;
+  accessed_date: string;
+  sighted_by?: string;
+  publicly_accessible: string;
+  authority_level: string;
+  applicable_model_version: string;
+  applicable_service_route: string;
+  applicable_jurisdiction: string;
+  relevant_section: string;
+  extract_summary: string;
+  evidence_relationship: string;
+  reliability_notes: string;
+  evidence_confidence: string;
+  access_status?: string;
+  archived_ref?: string;
+  current: string;
+  superseded_by?: string;
+  evidence_status: string;
+}
+
+interface QuestionItem {
+  question_id: string;
+  evidence_availability: string;
+  evidence_finding: string;
+  evidence_limitation: string;
+  adverse_evidence_identified: string;
+  risk_implication: string;
+  evidence_ids: string[];
+  evidence_confidence: string;
+  question_outcome: string;
+  recommended_restriction: string;
+  downstream_verification_required: string;
+  onboarding_requirement_id: string;
+  assessor?: string;
+  assessment_date?: string | null;
+  finding_significance?: string;
+}
+
+interface AdverseEventItem {
+  event_id: string;
+  provider: string;
+  model_or_service: string;
+  event_type: string;
+  event_title: string;
+  event_date: string | null;
+  discovery_date: string | null;
+  description: string;
+  public_source_ids: string[];
+  affected_scope: string;
+  confirmed_or_alleged: string;
+  provider_response: string;
+  remediation_reported: string;
+  current_status: string;
+  recurrence_relevance: string;
+  risk_impact: string;
+  recommended_restriction: string;
+}
+
+interface CriterionSummaryItem {
+  criterion: string;
+  consolidated_finding: string;
+  risk_implication: string;
+  evidence_ids: string[];
+  evidence_confidence: string;
+  criterion_risk_profile: string;
+  risk_rationale: string;
+  recommended_restrictions: string;
+  downstream_requirements: string;
+  assessment_owner?: string;
+  reassessment_trigger: string;
+}
+
+interface CriterionPayload {
+  assessment_id?: string;
+  criterion_code: string;
+  research_date?: string;
+  source_cutoff_date?: string;
+  assessor?: string;
+  evidence_register: EvidenceItem[];
+  questions: QuestionItem[];
+  adverse_events: AdverseEventItem[];
+  criterion_summary: CriterionSummaryItem;
+}
+
+interface PopulateWorkbookResult {
+  ok: boolean;
+  criterionCode: string;
+  evidenceAdded: number;
+  evidenceRemapped: number;
+  questionsUpdated: number;
+  eventsAdded: number;
+  errors: string[];
+}
+
+function normalizeUrl(url: string | null | undefined): string {
+  if (!url) return "";
+  return url.trim().toLowerCase().replace(/\/+$/, "");
+}
+
+function isoToExcelSerial(isoDate: string | null | undefined): number | string {
+  if (!isoDate) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate.trim());
+  if (!m) return "";
+  const utcMs = Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+  const excelEpochMs = Date.UTC(1899, 11, 30);
+  return Math.round((utcMs - excelEpochMs) / 86400000);
+}
+
+function remapIds(ids: string[], idMap: Map<string, string>): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const id of ids) {
+    const clean = id.trim();
+    if (!clean) continue;
+    const mapped = idMap.get(clean) ?? clean;
+    if (!seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped);
+    }
+  }
+  return out.join(", ");
+}
+
+function main(
+  workbook: ExcelScript.Workbook,
+  criterionJson: string,
+  runId: string,
+  jsonArchiveUrl: string
+): PopulateWorkbookResult {
+  const errors: string[] = [];
+  let payload: CriterionPayload;
+  try {
+    payload = JSON.parse(criterionJson) as CriterionPayload;
+  } catch (e) {
+    return {
+      ok: false,
+      criterionCode: "",
+      evidenceAdded: 0,
+      evidenceRemapped: 0,
+      questionsUpdated: 0,
+      eventsAdded: 0,
+      errors: [`Invalid criterionJson: ${String(e)}`],
+    };
+  }
+
+  const wsMeta = workbook.getWorksheet("Assessment Metadata");
+  const wsEv = workbook.getWorksheet("Evidence Register");
+  const wsPea = workbook.getWorksheet("Public-Evidence Assessment");
+  const wsKae = workbook.getWorksheet("Known Adverse Events");
+  const wsCs = workbook.getWorksheet("Criterion Summary");
+
+  if (!wsMeta || !wsEv || !wsPea || !wsKae || !wsCs) {
+    return {
+      ok: false,
+      criterionCode: payload.criterion_code ?? "",
+      evidenceAdded: 0,
+      evidenceRemapped: 0,
+      questionsUpdated: 0,
+      eventsAdded: 0,
+      errors: ["One or more required worksheets are missing."],
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. tblEvidenceRegister (deduplicate by URL or Evidence ID; remap in memory)
+  // ---------------------------------------------------------------------------
+  const tblEv = workbook.getTable("tblEvidenceRegister");
+  const evBody = tblEv.getRangeBetweenHeaderAndTotal();
+  const evVals = evBody.getValues();
+
+  const existingByUrl = new Map<string, string>();
+  const existingEvIds = new Set<string>();
+  let hasPlaceholderBlankRow = false;
+
+  if (evVals.length === 1 && String(evVals[0][0] ?? "").trim() === "" && String(evVals[0][3] ?? "").trim() === "") {
+    hasPlaceholderBlankRow = true;
+  } else {
+    for (let i = 0; i < evVals.length; i++) {
+      const rowId = String(evVals[i][0] ?? "").trim();
+      const rowUrl = normalizeUrl(String(evVals[i][6] ?? ""));
+      if (rowId) existingEvIds.add(rowId);
+      if (rowUrl && rowId) existingByUrl.set(rowUrl, rowId);
+    }
+  }
+
+  const idRemap = new Map<string, string>();
+  let evidenceAdded = 0;
+  let evidenceRemapped = 0;
+  const rowsToAddEv: (string | number | boolean)[][] = [];
+
+  for (const ev of payload.evidence_register ?? []) {
+    const incomingId = ev.evidence_id.trim();
+    const normUrl = normalizeUrl(ev.url);
+
+    if (normUrl && existingByUrl.has(normUrl)) {
+      const canonicalId = existingByUrl.get(normUrl)!;
+      if (canonicalId !== incomingId) {
+        idRemap.set(incomingId, canonicalId);
+        evidenceRemapped++;
+      }
+      continue;
+    }
+    if (existingEvIds.has(incomingId)) {
+      idRemap.set(incomingId, incomingId);
+      continue;
+    }
+
+    const relNotes = ev.access_status && !ev.reliability_notes.startsWith(`[${ev.access_status}]`)
+      ? `[${ev.access_status}] ${ev.reliability_notes}`
+      : ev.reliability_notes;
+
+    const row: (string | number | boolean)[] = [
+      incomingId,
+      ev.criterion,
+      ev.question_ids,
+      ev.source_title,
+      ev.publisher,
+      ev.source_type,
+      ev.url,
+      isoToExcelSerial(ev.publication_date),
+      isoToExcelSerial(ev.accessed_date),
+      ev.sighted_by ?? "Copilot Studio Research Agent",
+      ev.publicly_accessible,
+      ev.authority_level,
+      ev.applicable_model_version,
+      ev.applicable_service_route ?? "",
+      ev.applicable_jurisdiction,
+      ev.relevant_section,
+      ev.extract_summary,
+      ev.evidence_relationship,
+      relNotes,
+      ev.evidence_confidence,
+      ev.archived_ref ?? "",
+      ev.current,
+      ev.superseded_by ?? "",
+      ev.evidence_status,
+    ];
+    rowsToAddEv.push(row);
+    existingEvIds.add(incomingId);
+    if (normUrl) existingByUrl.set(normUrl, incomingId);
+    idRemap.set(incomingId, incomingId);
+    evidenceAdded++;
+  }
+
+  if (rowsToAddEv.length > 0) {
+    if (hasPlaceholderBlankRow) {
+      evBody.getRow(0).setValues([rowsToAddEv[0]]);
+      for (let i = 1; i < rowsToAddEv.length; i++) {
+        tblEv.addRow(-1, rowsToAddEv[i]);
+      }
+    } else {
+      for (const r of rowsToAddEv) {
+        tblEv.addRow(-1, r);
+      }
+    }
+  }
+  // Ensure date columns H & I formatted dd-mmm-yyyy
+  const evFinalBody = tblEv.getRangeBetweenHeaderAndTotal();
+  if (evFinalBody.getRowCount() > 0) {
+    evFinalBody.getColumn(7).setNumberFormat("dd-mmm-yyyy");
+    evFinalBody.getColumn(8).setNumberFormat("dd-mmm-yyyy");
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. tblPublicEvidenceAssessment (match by Col C Question ID; write ONLY G:S & optional V)
+  // ---------------------------------------------------------------------------
+  const tblPea = workbook.getTable("tblPublicEvidenceAssessment");
+  const peaBody = tblPea.getRangeBetweenHeaderAndTotal();
+  const peaStartRow = peaBody.getRowIndex() + 1; // 1-based worksheet row (6)
+  const peaColC = peaBody.getColumn(2).getValues();
+  const questionRowMap = new Map<string, number>();
+  for (let i = 0; i < peaColC.length; i++) {
+    const qid = String(peaColC[i][0] ?? "").trim();
+    if (qid) questionRowMap.set(qid, peaStartRow + i);
+  }
+
+  let questionsUpdated = 0;
+  const defaultAssessor = payload.assessor ?? "Copilot Studio Research Agent";
+  const defaultDateSerial = isoToExcelSerial(payload.research_date);
+
+  for (const q of payload.questions ?? []) {
+    const targetRow = questionRowMap.get(q.question_id.trim());
+    if (!targetRow) {
+      errors.push(`Question ID not found in tblPublicEvidenceAssessment: ${q.question_id}`);
+      continue;
+    }
+    const mappedEvIds = remapIds(q.evidence_ids ?? [], idRemap);
+    const assessDateVal = q.assessment_date ? isoToExcelSerial(q.assessment_date) : defaultDateSerial;
+
+    // Write ONLY G..S (cols 7..19, 1-based). Never touch A, B:F, T, U, W:Y!
+    const gsValues: (string | number | boolean)[][] = [[
+      q.evidence_availability,
+      q.evidence_finding,
+      q.evidence_limitation ?? "",
+      q.adverse_evidence_identified,
+      q.risk_implication,
+      mappedEvIds,
+      q.evidence_confidence,
+      q.question_outcome,
+      q.recommended_restriction ?? "",
+      q.downstream_verification_required,
+      q.onboarding_requirement_id ?? "",
+      q.assessor ?? defaultAssessor,
+      assessDateVal,
+    ]];
+    wsPea.getRange(`G${targetRow}:S${targetRow}`).setValues(gsValues);
+    wsPea.getRange(`S${targetRow}`).setNumberFormat("dd-mmm-yyyy");
+
+    if (q.finding_significance && q.finding_significance.trim() !== "") {
+      wsPea.getRange(`V${targetRow}`).setValue(q.finding_significance);
+    }
+    questionsUpdated++;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. tblKnownAdverseEvents (deduplicate by Event ID or Event title; write ONLY A:Q)
+  // ---------------------------------------------------------------------------
+  const tblKae = workbook.getTable("tblKnownAdverseEvents");
+  const kaeBody = tblKae.getRangeBetweenHeaderAndTotal();
+  const kaeStartRow = kaeBody.getRowIndex() + 1; // 6
+  const kaeVals = kaeBody.getValues();
+
+  const existingKaeIds = new Set<string>();
+  const existingKaeTitles = new Set<string>();
+  let kaePlaceholderBlank = false;
+  if (kaeVals.length === 1 && String(kaeVals[0][0] ?? "").trim() === "" && String(kaeVals[0][4] ?? "").trim() === "") {
+    kaePlaceholderBlank = true;
+  } else {
+    for (let i = 0; i < kaeVals.length; i++) {
+      const eid = String(kaeVals[i][0] ?? "").trim();
+      const ttl = String(kaeVals[i][4] ?? "").trim().toLowerCase();
+      if (eid) existingKaeIds.add(eid);
+      if (ttl) existingKaeTitles.add(ttl);
+    }
+  }
+
+  let eventsAdded = 0;
+  for (const ae of payload.adverse_events ?? []) {
+    const eid = ae.event_id.trim();
+    const normTitle = ae.event_title.trim().toLowerCase();
+    if (existingKaeIds.has(eid) || existingKaeTitles.has(normTitle)) {
+      continue;
+    }
+    const mappedSrcIds = remapIds(ae.public_source_ids ?? [], idRemap);
+    const aqRow: (string | number | boolean)[][] = [[
+      eid,
+      ae.provider,
+      ae.model_or_service,
+      ae.event_type,
+      ae.event_title,
+      isoToExcelSerial(ae.event_date),
+      isoToExcelSerial(ae.discovery_date),
+      ae.description,
+      mappedSrcIds,
+      ae.affected_scope,
+      ae.confirmed_or_alleged,
+      ae.provider_response ?? "",
+      ae.remediation_reported,
+      ae.current_status,
+      ae.recurrence_relevance,
+      ae.risk_impact,
+      ae.recommended_restriction ?? "",
+    ]];
+
+    let targetRow: number;
+    if (kaePlaceholderBlank && eventsAdded === 0) {
+      targetRow = kaeStartRow;
+      kaePlaceholderBlank = false;
+    } else {
+      tblKae.addRow(-1);
+      targetRow = kaeStartRow + tblKae.getRangeBetweenHeaderAndTotal().getRowCount() - 1;
+    }
+    // Write ONLY A:Q (preserve formula in T; leave R, S blank for human review)
+    wsKae.getRange(`A${targetRow}:Q${targetRow}`).setValues(aqRow);
+    wsKae.getRange(`F${targetRow}:G${targetRow}`).setNumberFormat("dd-mmm-yyyy");
+    existingKaeIds.add(eid);
+    existingKaeTitles.add(normTitle);
+    eventsAdded++;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. tblCriterionSummary (match by criterion prefix C1..C8; write ONLY J:S)
+  // ---------------------------------------------------------------------------
+  const tblCs = workbook.getTable("tblCriterionSummary");
+  const csBody = tblCs.getRangeBetweenHeaderAndTotal();
+  const csStartRow = csBody.getRowIndex() + 1; // 14
+  const csColA = csBody.getColumn(0).getValues();
+  const prefix = `${payload.criterion_code.trim()}.`;
+  let csTargetRow = -1;
+  for (let i = 0; i < csColA.length; i++) {
+    if (String(csColA[i][0] ?? "").trim().startsWith(prefix)) {
+      csTargetRow = csStartRow + i;
+      break;
+    }
+  }
+  if (csTargetRow === -1) {
+    errors.push(`Criterion row not found in tblCriterionSummary for prefix ${prefix}`);
+  } else {
+    const cs = payload.criterion_summary;
+    const mappedCsIds = remapIds(cs.evidence_ids ?? [], idRemap);
+    const leadAssessor = String(wsMeta.getRange("C17").getValue() ?? "").trim();
+    const jsValues: (string | number | boolean)[][] = [[
+      cs.consolidated_finding,
+      cs.risk_implication,
+      mappedCsIds,
+      cs.evidence_confidence,
+      cs.criterion_risk_profile,
+      cs.risk_rationale,
+      cs.recommended_restrictions ?? "",
+      cs.downstream_requirements ?? "",
+      cs.assessment_owner && cs.assessment_owner.trim() !== "" ? cs.assessment_owner : leadAssessor,
+      cs.reassessment_trigger,
+    ]];
+    // Write ONLY J:S (preserve C:I formulas, T Last Reviewed, U Control Warning)
+    wsCs.getRange(`J${csTargetRow}:S${csTargetRow}`).setValues(jsValues);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. Update Assessment Metadata Section D tracking (C50, C51, C53)
+  // ---------------------------------------------------------------------------
+  wsMeta.getRange("C50").setValue("05 - Populating Workbook");
+  if (runId && runId.trim() !== "") wsMeta.getRange("C51").setValue(runId.trim());
+  if (jsonArchiveUrl && jsonArchiveUrl.trim() !== "") wsMeta.getRange("C53").setValue(jsonArchiveUrl.trim());
+
+  workbook.getApplication().calculate(ExcelScript.CalculationType.full);
+
+  return {
+    ok: errors.length === 0,
+    criterionCode: payload.criterion_code,
+    evidenceAdded,
+    evidenceRemapped,
+    questionsUpdated,
+    eventsAdded,
+    errors,
+  };
+}
